@@ -2,6 +2,9 @@ import Link from "next/link";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PageHero from "@/components/layout/PageHero";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import ClosingCta from "@/components/layout/ClosingCta";
+import Reveal from "@/components/motion/Reveal";
+import ServiceMockup from "@/components/visuals/ServiceMockup";
 import JsonLd from "@/components/seo/JsonLd";
 import { SERVICES } from "@/lib/content/services";
 import { breadcrumbNode, graph, pageMetadata } from "@/lib/seo";
@@ -25,8 +28,8 @@ export default function ServicesPage() {
           ]),
         ])}
       />
-      <main id="main" className="bg-black text-white min-h-screen">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
+      <main id="main" className="bg-[#F6F8FC] text-[#001957] min-h-screen">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }]} />
         </div>
         <PageHero
@@ -34,35 +37,27 @@ export default function ServicesPage() {
           title="Services from The Craft Lance"
           summary="The Craft Lance designs websites and custom web applications, designs UI/UX, and sets up AI-powered solutions, automation and digital marketing for businesses in Hyderabad and internationally."
         />
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-16 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 grid grid-cols-1 lg:grid-cols-2 gap-6">
           {SERVICES.map((service, index) => (
-            <Link
-              key={service.slug}
-              href={`/services/${service.slug}`}
-              className="group rounded-[28px] border border-white/10 bg-zinc-950/50 p-7 hover:border-[#9DB6FF]/50 transition-colors"
-            >
-              <p className="text-[10px] tracking-[0.28em] uppercase text-[#9DB6FF] mb-3">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h2 className="text-2xl font-medium mb-3 group-hover:text-[#9DB6FF] transition-colors">
-                {service.title}
-              </h2>
-              <p className="text-zinc-400 leading-relaxed text-sm md:text-base">{service.short}</p>
-            </Link>
+            <Reveal key={service.slug} delay={index * 0.04}>
+              <Link
+                href={`/services/${service.slug}`}
+                className="group block rounded-[28px] border border-[#D5E0F5] bg-white p-5 shadow-[0_16px_40px_rgba(0,25,87,0.06)] hover:border-[#003DDA]/40 hover:-translate-y-0.5 transition"
+              >
+                <ServiceMockup slug={service.slug} compact />
+                <p className="text-[10px] tracking-[0.28em] uppercase text-[#003DDA] mt-4 mb-2">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h2 className="text-2xl font-medium mb-3 text-[#001957] group-hover:text-[#003DDA] transition-colors">
+                  {service.title}
+                </h2>
+                <p className="text-[#47556E] leading-relaxed text-sm md:text-base">{service.short}</p>
+              </Link>
+            </Reveal>
           ))}
         </section>
-        <section className="max-w-5xl mx-auto px-6 md:px-10 pb-20">
-          <p className="text-zinc-400">
-            Looking for a starting point? Read the{" "}
-            <Link href="/insights" className="text-[#9DB6FF] hover:text-white">
-              insights guides
-            </Link>{" "}
-            or{" "}
-            <Link href="/contact" className="text-[#9DB6FF] hover:text-white">
-              start a project
-            </Link>
-            .
-          </p>
+        <section className="max-w-6xl mx-auto px-6 md:px-10 pb-20">
+          <ClosingCta />
         </section>
       </main>
     </SiteChrome>

@@ -77,7 +77,7 @@ export default function ClientWrapper() {
       <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block" style={{ mixBlendMode: "difference" }}>
         <Ribbons
           baseThickness={8}
-          colors={["#ffffff"]}
+          colors={["#003DDA"]}
           speedMultiplier={0.38}
           maxAge={400}
           enableFade={false}

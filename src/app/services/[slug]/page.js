@@ -3,7 +3,11 @@ import { notFound } from "next/navigation";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PageHero from "@/components/layout/PageHero";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import ClosingCta from "@/components/layout/ClosingCta";
+import ProcessTimeline from "@/components/layout/ProcessTimeline";
 import FaqList from "@/components/pages/FaqList";
+import Reveal from "@/components/motion/Reveal";
+import ServiceMockup from "@/components/visuals/ServiceMockup";
 import JsonLd from "@/components/seo/JsonLd";
 import { SERVICES, getService } from "@/lib/content/services";
 import { INSIGHTS } from "@/lib/content/insights";
@@ -54,8 +58,8 @@ export default async function ServicePage({ params }) {
           faqNode(service.faqs),
         ])}
       />
-      <main id="main" className="bg-black text-white min-h-screen">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
+      <main id="main" className="bg-[#F6F8FC] text-[#001957] min-h-screen">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
@@ -65,30 +69,30 @@ export default async function ServicePage({ params }) {
           />
         </div>
         <PageHero eyebrow="Service" title={service.title} summary={service.summary} />
-        <article className="max-w-5xl mx-auto px-6 md:px-10 py-16 space-y-12">
-          <figure className="rounded-[28px] overflow-hidden border border-white/10 bg-[#001957]">
-            <img
-              src={`/og/${service.slug}.png`}
-              alt={`Concept visual for ${service.title} by The Craft Lance`}
-              width={1200}
-              height={630}
-              className="w-full h-auto"
-            />
-            <figcaption className="px-5 py-3 text-xs tracking-[0.2em] uppercase text-[#9DB6FF]">
-              Concept visual — not a client project
-            </figcaption>
-          </figure>
+        <article className="max-w-6xl mx-auto px-6 md:px-10 py-16 space-y-14">
+          <Reveal>
+            <ServiceMockup slug={service.slug} />
+          </Reveal>
 
           {service.sections.map((section) => (
-            <section key={section.h}>
-              <h2 className="text-2xl md:text-3xl font-medium mb-4">{section.h}</h2>
-              <p className="text-zinc-300 leading-relaxed">{section.p}</p>
-            </section>
+            <Reveal key={section.h}>
+              <section className="rounded-[28px] border border-[#D5E0F5] bg-white p-6 md:p-8">
+                <h2 className="text-2xl md:text-3xl font-medium mb-4 text-[#001957]">{section.h}</h2>
+                <p className="text-[#47556E] leading-relaxed">{section.p}</p>
+              </section>
+            </Reveal>
           ))}
+
+          <Reveal>
+            <section>
+              <h2 className="text-2xl md:text-3xl font-medium mb-6">How the work usually proceeds</h2>
+              <ProcessTimeline />
+            </section>
+          </Reveal>
 
           <section>
             <h2 className="text-2xl md:text-3xl font-medium mb-6">Questions about {service.title}</h2>
-            <FaqList items={service.faqs} />
+            <FaqList items={service.faqs} heading="h3" />
           </section>
 
           <section>
@@ -98,7 +102,7 @@ export default async function ServicePage({ params }) {
                 <li key={item.slug}>
                   <Link
                     href={`/services/${item.slug}`}
-                    className="inline-flex rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-200 hover:border-[#9DB6FF] hover:text-white"
+                    className="inline-flex rounded-full border border-[#D5E0F5] bg-white px-4 py-2 text-sm text-[#001957] hover:border-[#003DDA] hover:text-[#003DDA]"
                   >
                     {item.title}
                   </Link>
@@ -113,7 +117,7 @@ export default async function ServicePage({ params }) {
               <ul className="space-y-2">
                 {guides.map((guide) => (
                   <li key={guide.slug}>
-                    <Link href={`/insights/${guide.slug}`} className="text-[#9DB6FF] hover:text-white">
+                    <Link href={`/insights/${guide.slug}`} className="text-[#003DDA] hover:text-[#001957]">
                       {guide.title}
                     </Link>
                   </li>
@@ -122,18 +126,7 @@ export default async function ServicePage({ params }) {
             </section>
           ) : null}
 
-          <section className="rounded-[28px] border border-white/10 p-8">
-            <h2 className="text-2xl font-medium mb-3">Start a project</h2>
-            <p className="text-zinc-300 mb-6">
-              Tell The Craft Lance about the work you want to do. We are based in Hyderabad and work with clients internationally.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex rounded-full bg-white text-black px-6 py-3 text-sm font-semibold hover:bg-[#003DDA] hover:text-white transition-colors"
-            >
-              Start a project
-            </Link>
-          </section>
+          <ClosingCta />
         </article>
       </main>
     </SiteChrome>

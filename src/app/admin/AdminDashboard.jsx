@@ -74,7 +74,7 @@ export default function AdminDashboard() {
       <div className={styles.container}>
         <header className={styles.header}>
           <div>
-            <img src="/brand/logo-symbol-white.svg" alt="The Craft Lance" width={72} height={48} style={{ height: 36, width: "auto", marginBottom: 12 }} />
+            <img src="/brand/logo-symbol-blue.svg" alt="The Craft Lance" width={72} height={48} style={{ height: 36, width: "auto", marginBottom: 12 }} />
             <p className={styles.eyebrow}>The Craft Lance · Private workspace</p>
             <h1>Admin dashboard</h1>
           </div>

@@ -2,6 +2,9 @@ import Link from "next/link";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PageHero from "@/components/layout/PageHero";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import ClosingCta from "@/components/layout/ClosingCta";
+import ProcessTimeline from "@/components/layout/ProcessTimeline";
+import Reveal from "@/components/motion/Reveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { SERVICES } from "@/lib/content/services";
 import { SITE, SITE_URL, absoluteUrl } from "@/lib/site";
@@ -14,6 +17,14 @@ export const metadata = pageMetadata({
   path: "/about",
   image: "/og/about.png",
 });
+
+const FACTS = [
+  ["Studio", "The Craft Lance"],
+  ["Founder", "Videsh Thota"],
+  ["Based in", "Hyderabad, Telangana, India"],
+  ["Works with", "Clients internationally"],
+  ["Focus", "Design and technology for websites, applications, AI and automation"],
+];
 
 export default function AboutPage() {
   return (
@@ -33,63 +44,86 @@ export default function AboutPage() {
           ]),
         ])}
       />
-      <main id="main" className="bg-black text-white min-h-screen">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
+      <main id="main" className="bg-[#F6F8FC] text-[#001957] min-h-screen">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
         </div>
         <PageHero
           eyebrow="About"
           title="About The Craft Lance"
-          summary="The Craft Lance is a digital studio based in Hyderabad, working with clients internationally. We bring design and technology together to help businesses grow and run more efficiently."
+          summary="The Craft Lance is a digital studio founded by Videsh Thota, based in Hyderabad and working with clients internationally. The studio brings design and technology together to help businesses grow and run more efficiently."
         />
-        <article className="max-w-5xl mx-auto px-6 md:px-10 py-16 space-y-12">
-          <section>
-            <h2 className="text-2xl md:text-3xl font-medium mb-4">Who founded The Craft Lance?</h2>
-            <p className="text-zinc-300 leading-relaxed mb-4">
-              The Craft Lance was founded by Videsh Thota. He is the founder of the studio.
-            </p>
-            <p className="text-zinc-300 leading-relaxed">
-              Founder profile:{" "}
-              <a
-                href={SITE.founder.linkedin}
-                className="text-[#9DB6FF] hover:text-white"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Videsh Thota on LinkedIn
-              </a>
-              .
-            </p>
-          </section>
-          <section>
-            <h2 className="text-2xl md:text-3xl font-medium mb-4">What does The Craft Lance do?</h2>
-            <p className="text-zinc-300 leading-relaxed mb-6">
-              The studio designs websites and custom web applications, designs UI/UX, and sets up AI-powered solutions, business process automation and digital marketing.
-            </p>
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {SERVICES.map((service) => (
-                <li key={service.slug}>
-                  <Link href={`/services/${service.slug}`} className="text-[#9DB6FF] hover:text-white">
-                    {service.title}
+        <article className="max-w-6xl mx-auto px-6 md:px-10 py-16 space-y-14">
+          <Reveal>
+            <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <div className="rounded-[28px] border border-[#D5E0F5] bg-white p-7">
+                <h2 className="text-2xl md:text-3xl font-medium mb-4">Who founded The Craft Lance?</h2>
+                <p className="text-[#47556E] leading-relaxed mb-4">
+                  The Craft Lance was founded by Videsh Thota.
+                </p>
+                <p className="text-[#47556E] leading-relaxed">
+                  Founder profile:{" "}
+                  <a href={SITE.founder.linkedin} className="text-[#003DDA] hover:text-[#001957]" rel="noopener noreferrer" target="_blank">
+                    Videsh Thota on LinkedIn
+                  </a>
+                  .
+                </p>
+              </div>
+              <aside className="rounded-[28px] bg-[#001957] text-white p-7">
+                <h2 className="text-xl font-medium mb-5">Studio facts</h2>
+                <dl className="space-y-4">
+                  {FACTS.map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="text-[11px] tracking-[0.2em] uppercase text-[#9DB6FF]">{label}</dt>
+                      <dd className="text-sm mt-1">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </aside>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section className="rounded-[28px] border border-[#D5E0F5] bg-white p-7">
+              <h2 className="text-2xl md:text-3xl font-medium mb-4">How do design and technology come together?</h2>
+              <p className="text-[#47556E] leading-relaxed mb-4">
+                Design decides how a website or application should work and how it should look. Technology builds that plan so people can use it. The Craft Lance keeps those two parts together: structure and interface first, then the build that makes the experience real.
+              </p>
+              <p className="text-[#47556E] leading-relaxed">
+                The same approach applies when the work is an AI task, an automation or a marketing plan. The starting point is the business task, then the design of the path, then the tools that support it.
+              </p>
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section>
+              <h2 className="text-2xl md:text-3xl font-medium mb-6">What does the studio process look like?</h2>
+              <p className="text-[#47556E] leading-relaxed mb-6">
+                The homepage process is the same sequence used to describe the work: discovery, research, wireframes, interface design, development, testing and launch.
+              </p>
+              <ProcessTimeline />
+            </section>
+          </Reveal>
+
+          <Reveal>
+            <section>
+              <h2 className="text-2xl md:text-3xl font-medium mb-6">What does The Craft Lance do?</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {SERVICES.map((service) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className="rounded-[24px] border border-[#D5E0F5] bg-white p-5 hover:border-[#003DDA]/40 transition-colors"
+                  >
+                    <h3 className="font-medium text-[#001957] mb-2">{service.title}</h3>
+                    <p className="text-sm text-[#47556E] leading-relaxed">{service.short}</p>
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h2 className="text-2xl md:text-3xl font-medium mb-4">Where does The Craft Lance work?</h2>
-            <p className="text-zinc-300 leading-relaxed">
-              The Craft Lance is based in Hyderabad, India, and works with clients internationally.
-            </p>
-          </section>
-          <section className="flex flex-wrap gap-4">
-            <Link href="/contact" className="rounded-full bg-white text-black px-6 py-3 text-sm font-semibold hover:bg-[#003DDA] hover:text-white">
-              Start a project
-            </Link>
-            <Link href="/faq" className="rounded-full border border-white/15 px-6 py-3 text-sm hover:border-[#9DB6FF]">
-              Read the FAQ
-            </Link>
-          </section>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+
+          <ClosingCta title="Talk to The Craft Lance" />
         </article>
       </main>
     </SiteChrome>

@@ -25,7 +25,7 @@ const CONNECT = [
 
 function Dot() {
   return (
-    <span className="inline-block w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#F5F2ED] align-middle ml-1 mb-0.5" />
+    <span className="inline-block w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-[#9DB6FF] align-middle ml-1 mb-0.5" />
   );
 }
 
@@ -33,9 +33,9 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-white min-h-[520px] md:h-svh md:min-h-svh md:max-h-svh p-4 sm:p-5 md:p-6 flex"
+      className="bg-[#F6F8FC] min-h-[520px] md:h-svh md:min-h-svh md:max-h-svh p-4 sm:p-5 md:p-6 flex"
     >
-      <div className="bg-[#141414] text-[#F5F2ED] rounded-[24px] sm:rounded-[28px] md:rounded-[32px] px-5 sm:px-8 md:px-10 lg:px-12 py-8 sm:py-9 md:py-10 h-full w-full overflow-hidden flex flex-col justify-between min-h-0">
+      <div className="bg-[#001957] text-white rounded-[24px] sm:rounded-[28px] md:rounded-[32px] px-5 sm:px-8 md:px-10 lg:px-12 py-8 sm:py-9 md:py-10 h-full w-full overflow-hidden flex flex-col justify-between min-h-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 shrink-0">
           <div className="lg:col-span-5">
             <img
@@ -51,7 +51,7 @@ export default function Footer() {
             </h2>
             <Link
               href="/contact"
-              className="group relative inline-flex justify-center items-center gap-2 mt-2 px-6 py-3.5 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full bg-gradient-to-r from-white to-zinc-200 text-black shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)] hover:scale-105"
+              className="group relative inline-flex justify-center items-center gap-2 mt-2 px-6 py-3.5 text-xs font-bold tracking-wider uppercase transition-all duration-300 rounded-full bg-white text-[#001957] shadow-[0_0_20px_rgba(157,182,255,0.25)] hover:bg-[#003DDA] hover:text-white hover:scale-105"
             >
               <span>Get started</span>
               <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -65,7 +65,7 @@ export default function Footer() {
               ["Connect", CONNECT],
             ].map(([title, items]) => (
               <div key={title}>
-                <p className="text-[9px] tracking-[0.28em] uppercase text-[#F5F2ED]/35 mb-3">
+                <p className="text-[9px] tracking-[0.28em] uppercase text-[#9DB6FF] mb-3">
                   {title}
                 </p>
                 <ul className="space-y-2">
@@ -73,7 +73,7 @@ export default function Footer() {
                     <li key={l.label}>
                       <a
                         href={l.href}
-                        className="text-xs md:text-sm text-[#F5F2ED]/75 hover:text-white transition-colors break-words"
+                        className="text-xs md:text-sm text-white/80 hover:text-white transition-colors break-words"
                       >
                         {l.label}
                       </a>
@@ -85,21 +85,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 mt-auto pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
-          <p className="text-[11px] text-[#F5F2ED]/35">
+        <div className="border-t border-white/15 mt-auto pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+          <p className="text-[11px] text-white/55">
             © 2026 The Craft Lance. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a
-              href="/privacy"
-              className="text-[11px] text-[#F5F2ED]/35 hover:text-[#F5F2ED]/70 transition-colors"
-            >
+            <a href="/privacy" className="text-[11px] text-white/55 hover:text-white transition-colors">
               Privacy
             </a>
-            <a
-              href="/terms"
-              className="text-[11px] text-[#F5F2ED]/35 hover:text-[#F5F2ED]/70 transition-colors"
-            >
+            <a href="/terms" className="text-[11px] text-white/55 hover:text-white transition-colors">
               Terms
             </a>
           </div>
@@ -110,7 +104,7 @@ export default function Footer() {
             fontSize="clamp(1.75rem, 8.5vw, 7.5rem)"
             fontWeight={600}
             fontFamily="inherit"
-            color="#F5F2ED"
+            color="#FFFFFF"
             enableHover={true}
             baseIntensity={0.16}
             hoverIntensity={0.5}

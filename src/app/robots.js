@@ -23,12 +23,12 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/admin/", "/api/", "/api", "/indexnow"],
+        disallow: ["/admin", "/admin/", "/api/", "/api"],
       },
       ...AI_AGENTS.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/admin", "/admin/", "/api/", "/api", "/indexnow"],
+        disallow: ["/admin", "/admin/", "/api/", "/api"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

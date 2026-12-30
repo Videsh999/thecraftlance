@@ -1,7 +1,7 @@
-import Link from "next/link";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PageHero from "@/components/layout/PageHero";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
+import ClosingCta from "@/components/layout/ClosingCta";
 import FaqList from "@/components/pages/FaqList";
 import JsonLd from "@/components/seo/JsonLd";
 import { FAQS } from "@/lib/content/faqs";
@@ -27,8 +27,8 @@ export default function FaqPage() {
           ]),
         ])}
       />
-      <main id="main" className="bg-black text-white min-h-screen">
-        <div className="max-w-5xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
+      <main id="main" className="bg-[#F6F8FC] text-[#001957] min-h-screen">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-32 md:pt-28">
           <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]} />
         </div>
         <PageHero
@@ -36,19 +36,9 @@ export default function FaqPage() {
           title="Frequently asked questions"
           summary="Short answers about The Craft Lance, the founder, the studio’s location, and the services on offer."
         />
-        <section className="max-w-5xl mx-auto px-6 md:px-10 py-16">
+        <section className="max-w-6xl mx-auto px-6 md:px-10 py-16 space-y-12">
           <FaqList items={FAQS} />
-          <p className="mt-10 text-zinc-400">
-            Still deciding? Browse{" "}
-            <Link href="/services" className="text-[#9DB6FF] hover:text-white">
-              services
-            </Link>{" "}
-            or{" "}
-            <Link href="/contact" className="text-[#9DB6FF] hover:text-white">
-              contact The Craft Lance
-            </Link>
-            .
-          </p>
+          <ClosingCta title="Still have a project question?" />
         </section>
       </main>
     </SiteChrome>

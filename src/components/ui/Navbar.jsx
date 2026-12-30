@@ -17,14 +17,14 @@ export default function Navbar() {
 
   return (
     <PillNav
-      logo="/logo.png"
+      logo="/brand/logo-512.png"
       logoAlt="The Craft Lance"
       items={NAV_ITEMS}
       activeHref={activeHref}
-      baseColor="#0B0B0B"
+      baseColor="#001957"
       pillColor="#ffffff"
       hoveredPillTextColor="#ffffff"
-      pillTextColor="#0B0B0B"
+      pillTextColor="#001957"
       ease="power3.easeOut"
       initialLoadAnimation
     />

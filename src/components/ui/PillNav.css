@@ -15,8 +15,8 @@
 }
 
 .pill-nav {
-  --nav-h: 42px;
-  --logo: 36px;
+  --nav-h: 50px;
+  --logo: 46px;
   --pill-pad-x: 18px;
   --pill-gap: 3px;
   width: max-content;
@@ -46,15 +46,17 @@
 
 .pill-logo {
   height: var(--nav-h);
+  width: var(--nav-h);
   min-width: var(--nav-h);
   border-radius: 9999px;
-  background: var(--base, #000);
-  padding: 2px;
+  background: #ffffff;
+  padding: 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 0 0 2px #001957, 0 8px 20px rgba(0, 25, 87, 0.12);
 }
 
 .pill-logo img {
@@ -62,7 +64,7 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 9999px;
+  border-radius: 0;
 }
 
 .pill-list {

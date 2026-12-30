@@ -63,7 +63,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
-      <body className="bg-black text-white overflow-x-hidden">{children}</body>
+      <body className="bg-[#F6F8FC] text-[#001957] overflow-x-hidden">{children}</body>
     </html>
   );
 }

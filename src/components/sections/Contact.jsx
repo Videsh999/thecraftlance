@@ -46,27 +46,27 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact-section" className="relative z-10 bg-black text-white py-28 px-6 md:px-14 border-t border-white/10">
+    <section id="contact-section" className="relative z-10 bg-white text-[#001957] py-28 px-6 md:px-14 border-t border-[#D5E0F5]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         
         {/* Left Column Info */}
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
-            <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-4 block font-semibold">
+            <span className="text-[10px] text-[#003DDA] tracking-[0.35em] uppercase mb-4 block font-semibold">
               Contact Us
             </span>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6.5xl font-medium tracking-tight leading-[1.05] mb-6 text-white">
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6.5xl font-medium tracking-tight leading-[1.05] mb-6 text-[#001957]">
               Let&apos;s build something legendary.
             </h2>
-            <p className="text-zinc-400 text-sm md:text-base max-w-sm mb-8 leading-relaxed">
+            <p className="text-[#47556E] text-sm md:text-base max-w-sm mb-8 leading-relaxed">
               Have a project in mind or want to work with us? Drop us a message, and we&apos;ll get back to you within 24 hours.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
+          <div className="flex flex-wrap items-center gap-4 border-t border-[#D5E0F5] pt-8">
             <a 
               href="tel:+916305003695"
-              className="flex items-center gap-2 text-zinc-400 hover:text-[#9DB6FF] transition-colors py-2 pl-3 pr-4 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50 text-sm font-medium"
+              className="flex items-center gap-2 text-[#47556E] hover:text-[#003DDA] transition-colors py-2 pl-3 pr-4 bg-[#EDF2FF] rounded-full border border-[#D5E0F5] hover:border-[#003DDA]/50 text-sm font-medium"
               aria-label="Call Us"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -78,7 +78,7 @@ export default function Contact() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=thecraftlance@gmail.com" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
+              className="text-[#47556E] hover:text-[#003DDA] transition-colors p-2 bg-[#EDF2FF] rounded-full border border-[#D5E0F5] hover:border-[#003DDA]/50"
               aria-label="Email Us"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -90,7 +90,7 @@ export default function Contact() {
               href="https://www.instagram.com/thecraftlance/" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
+              className="text-[#47556E] hover:text-[#003DDA] transition-colors p-2 bg-[#EDF2FF] rounded-full border border-[#D5E0F5] hover:border-[#003DDA]/50"
               aria-label="Instagram"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -103,7 +103,7 @@ export default function Contact() {
               href="https://www.linkedin.com/in/the-craft-lance-050694429/" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
+              className="text-[#47556E] hover:text-[#003DDA] transition-colors p-2 bg-[#EDF2FF] rounded-full border border-[#D5E0F5] hover:border-[#003DDA]/50"
               aria-label="LinkedIn"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -116,22 +116,22 @@ export default function Contact() {
         </div>
 
         {/* Right Column Form */}
-        <div className="lg:col-span-7 rounded-3xl bg-zinc-900/40 border border-white/10 p-6 md:p-10">
+        <div className="lg:col-span-7 rounded-3xl bg-[#F6F8FC] border border-[#D5E0F5] p-6 md:p-10">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-[10px] uppercase tracking-wider text-zinc-400">Your Name</label>
+                <label htmlFor="name" className="text-[10px] uppercase tracking-wider text-[#47556E]">Your Name</label>
                 <input
                   type="text"
                   name="name"
                   id="name"
                   required
                   placeholder="John Doe"
-                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
+                  className="w-full bg-white border border-[#D5E0F5] rounded-xl px-4 py-3 text-sm text-[#001957] placeholder-[#47556E]/70 focus:outline-none focus:border-[#003DDA] transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-[10px] uppercase tracking-wider text-zinc-400">Email Address</label>
+                <label htmlFor="email" className="text-[10px] uppercase tracking-wider text-[#47556E]">Email Address</label>
                 <input
                   type="email"
                   name="email"
@@ -140,13 +140,13 @@ export default function Contact() {
                   pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
                   title="Please enter a valid email address with an @ symbol"
                   placeholder="john@example.com"
-                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
+                  className="w-full bg-white border border-[#D5E0F5] rounded-xl px-4 py-3 text-sm text-[#001957] placeholder-[#47556E]/70 focus:outline-none focus:border-[#003DDA] transition-colors"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="mobile" className="text-[10px] uppercase tracking-wider text-zinc-400">Mobile Number</label>
+              <label htmlFor="mobile" className="text-[10px] uppercase tracking-wider text-[#47556E]">Mobile Number</label>
               <input
                 type="tel"
                 name="mobile"
@@ -157,12 +157,12 @@ export default function Contact() {
                 minLength="10"
                 title="Please enter exactly 10 digits"
                 placeholder="9876543210"
-                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
+                className="w-full bg-white border border-[#D5E0F5] rounded-xl px-4 py-3 text-sm text-[#001957] placeholder-[#47556E]/70 focus:outline-none focus:border-[#003DDA] transition-colors"
               />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] uppercase tracking-wider text-zinc-400">What are you looking to build?</label>
+              <label className="text-[10px] uppercase tracking-wider text-[#47556E]">What are you looking to build?</label>
               <div className="flex flex-wrap gap-2 pt-1">
                 {["Website Development", "App Development", "AI & Automation", "Digital Marketing", "Other"].map((type) => (
                   <button
@@ -172,7 +172,7 @@ export default function Contact() {
                     className={`text-xs px-4 py-2.5 rounded-full border transition-all duration-300 cursor-pointer ${
                       projectType === type
                         ? "bg-[#003DDA] border-[#003DDA] text-white font-semibold"
-                        : "bg-zinc-950/40 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
+                        : "bg-white border-[#D5E0F5] text-[#47556E] hover:border-[#003DDA]/40 hover:text-[#001957]"
                     }`}
                   >
                     {type}
@@ -184,14 +184,14 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <label htmlFor="message" className="text-[10px] uppercase tracking-wider text-zinc-400">Project Details</label>
+              <label htmlFor="message" className="text-[10px] uppercase tracking-wider text-[#47556E]">Project Details</label>
               <textarea
                 name="message"
                 id="message"
                 required
                 rows={4}
                 placeholder="Tell us about your project, goals, and timeline..."
-                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors resize-none"
+                className="w-full bg-white border border-[#D5E0F5] rounded-xl px-4 py-3 text-sm text-[#001957] placeholder-[#47556E]/70 focus:outline-none focus:border-[#003DDA] transition-colors resize-none"
               />
             </div>
 
@@ -201,11 +201,11 @@ export default function Contact() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-white hover:bg-[#003DDA] hover:text-white text-black font-semibold text-sm py-4 rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
+              className="w-full bg-[#003DDA] hover:bg-[#001957] text-white font-semibold text-sm py-4 rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
             >
               {isLoading ? (
                 <>
-                  <svg className="animate-spin h-5 w-5 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
@@ -229,26 +229,26 @@ export default function Contact() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowModal(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#001957]/50 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative bg-zinc-900 border border-white/10 p-8 md:p-10 rounded-3xl max-w-md w-full text-center shadow-2xl z-10"
+              className="relative bg-white border border-[#D5E0F5] p-8 md:p-10 rounded-3xl max-w-md w-full text-center shadow-2xl z-10"
             >
               <div className="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-2xl font-display font-medium text-white mb-3">Thank You!</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-8">
+              <h3 className="text-2xl font-display font-medium text-[#001957] mb-3">Thank You!</h3>
+              <p className="text-[#47556E] text-sm leading-relaxed mb-8">
                 Your message has been successfully sent. We will get back to you within 24 hours. Your inquiry has been saved for our team.
               </p>
               <button
                 onClick={() => setShowModal(false)}
-                className="w-full bg-white text-black font-semibold text-sm py-3.5 rounded-xl hover:bg-[#003DDA] hover:text-white transition-colors duration-300"
+                className="w-full bg-[#003DDA] text-white font-semibold text-sm py-3.5 rounded-xl hover:bg-[#001957] transition-colors duration-300"
               >
                 Close
               </button>
