@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-jakarta);
+  --font-body: var(--font-jakarta);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --surface: #111111;
+  --muted: #a1a1aa;
+  --accent: #f97316;
+  --line: #27272a;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+}
+
+body {
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto !important;
+  }
+  .cursor-dot,
+  .cursor-ring,
+  .ribbons-container {
+    display: none !important;
+  }
+}
+
+/* ── Film grain overlay ─────────────────────────── */
+.grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  animation: noise-grain 0.5s steps(2) infinite;
+}
+
+@keyframes noise-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4%, -5%);
+  }
+  40% {
+    transform: translate(3%, 2%);
+  }
+  60% {
+    transform: translate(-2%, 4%);
+  }
+  80% {
+    transform: translate(4%, -3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ── Custom cursor ──────────────────────────────── */
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease;
+  will-change: left, top;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ffffff;
+  mix-blend-mode: difference;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+  will-change: left, top;
+}
+
+.cursor-dot.hover {
+  width: 10px;
+  height: 10px;
+}
+
+.cursor-ring.hover {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Text selection ─────────────────────────────── */
+::selection {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* ── Hide scrollbar ─────────────────────────────── */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.04) rotate(8deg);
+  }
+}
+
+/* ── Light Mode Styles ────────────────────────────── */
+.light-theme,
+.light-theme body,
+.light-theme section,
+.light-theme main {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme h5,
+.light-theme h6 {
+  color: #000000 !important;
+}
+
+.light-theme p,
+.light-theme li,
+.light-theme span {
+  color: #3f3f46 !important;
+}
+
+/* Specific work section grid line overrides in light mode */
+.light-theme #work {
+  background-color: #ffffff !important;
+}
+.light-theme #work .absolute:not(.option-wheel) {
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 1px, transparent 1px) !important;
+}
+
+/* OptionWheel styling overrides in light mode */
+.light-theme .option-wheel {
+  --ow-text-color: #888888 !important;
+  --ow-active-color: #000000 !important;
+}
+.light-theme .option-wheel__item {
+  color: color-mix(in srgb, var(--ow-active-color) calc(var(--ow-p, 0) * 100%), var(--ow-text-color)) !important;
+}
+
+/* Services card overrides in light theme */
+.light-theme #services .font-black.text-white {
+  color: #000000 !important;
+  opacity: 0.15 !important;
+}
+.light-theme #services .font-black.text-white span {
+  color: #000000 !important;
+}
+
+/* Force services card content to remain white/high-contrast in light mode */
+.light-theme #services .sticky * {
+  color: #ffffff !important;
+}
+.light-theme #services .sticky text.fill-white,
+.light-theme #services .sticky .fill-white {
+  fill: #ffffff !important;
+}
+.light-theme #services .sticky .text-zinc-300,
+.light-theme #services .sticky .text-zinc-400 {
+  color: #d4d4d8 !important;
+}
+.light-theme #services .sticky .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.light-theme #services .sticky .bg-black\/60 * {
+  color: #d4d4d8 !important;
+}
+.light-theme #services .sticky .bg-black\/60 span {
+  background-color: #f97316 !important;
+}
+
+/* Force Hero section content to remain bright white/high-contrast in all themes */
+.light-theme #home * {
+  color: #ffffff !important;
+}
+.light-theme #home .text-zinc-300,
+.light-theme #home .text-zinc-400,
+.light-theme #home p {
+  color: #d4d4d8 !important;
+}
+.light-theme #home .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.light-theme #home a.bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+.light-theme #home a.bg-white * {
+  color: #000000 !important;
+}
+.light-theme #home .scroll-expand__title {
+  color: #ffffff !important;
+}
+
+/* General classes overrides */
+.light-theme .bg-zinc-900\/60,
+.light-theme .bg-zinc-900\/90,
+.light-theme .bg-zinc-950\/40,
+.light-theme .bg-zinc-950\/60,
+.light-theme .bg-black\/60,
+.light-theme .bg-zinc-900 {
+  background-color: rgba(244, 244, 245, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .text-zinc-300,
+.light-theme .text-zinc-400,
+.light-theme .text-white\/80 {
+  color: #4b5563 !important;
+}
+
+.light-theme .text-white {
+  color: #111111 !important;
+}
+
+.light-theme text.fill-white {
+  fill: #000000 !important;
+}
+
+.light-theme .bg-white {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+}
+
+.light-theme .text-black {
+  color: #ffffff !important;
+}
+
+.light-theme .hover-circle {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+
+
+/* Footer overrides for light mode */
+.light-theme footer#contact.bg-white {
+  background-color: #ffffff !important;
+}
+.light-theme footer#contact .bg-\[\#141414\] {
+  background-color: #f4f4f5 !important;
+  color: #111111 !important;
+}
+.light-theme footer#contact .text-\[\#F5F2ED\] {
+  color: #111111 !important;
+}
+.light-theme footer#contact .text-\[\#F5F2ED\]\/35 {
+  color: rgba(17, 17, 17, 0.4) !important;
+}
+.light-theme footer#contact .text-\[\#F5F2ED\]\/75,
+.light-theme footer#contact .text-\[\#F5F2ED\]\/80 {
+  color: rgba(17, 17, 17, 0.8) !important;
+}
+.light-theme footer#contact .bg-\[\#F5F2ED\] {
+  background-color: #111111 !important;
+}
+.light-theme footer#contact .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
