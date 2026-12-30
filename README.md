@@ -23,7 +23,7 @@ Required secret names:
 - `ADMIN_PASSWORD_HASH`
 - `ADMIN_SESSION_SECRET`
 
-Optional verification tags, omitted when unset:
+Optional verification tags, omitted when unset. These are read at request time by `worker.js`, so they can be added later without a rebuild:
 
 - `GOOGLE_SITE_VERIFICATION`
 - `BING_SITE_VERIFICATION`

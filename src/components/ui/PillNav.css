@@ -1,9 +1,14 @@
 .pill-nav-container {
   position: fixed;
-  top: 1em;
+  top: 0.75rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9990;
+  padding: 0.2rem;
+  border-radius: 9999px;
+  background: rgba(246, 248, 252, 0.72);
+  box-shadow: 0 10px 30px rgba(0, 25, 87, 0.12);
+  backdrop-filter: blur(14px);
 }
 
 @media (max-width: 768px) {
@@ -11,6 +16,10 @@
     width: 100%;
     left: 0;
     transform: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
   }
 }
 

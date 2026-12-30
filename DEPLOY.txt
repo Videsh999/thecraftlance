@@ -1,0 +1,57 @@
+The Craft Lance — v2 deploy notes
+
+This bundle is a prebuilt Cloudflare Worker package. Do not rebuild unless you change source files. The owner deploys; this note does not deploy the site.
+
+Canonical Worker name: the-craft-lance-web-7c91
+Canonical URL: https://the-craft-lance-web-7c91.bos-videsh.workers.dev
+
+Required bindings (already in wrangler.jsonc)
+- D1: DB → the-craft-lance-inquiries-7c91
+- Rate limiter: CONTACT_RATE_LIMITER
+- Assets: ASSETS → .open-next/assets
+
+Required secrets (set in the Cloudflare dashboard or with wrangler secret put; never commit them)
+- EMAIL_USER
+- EMAIL_PASS
+- ADMIN_PASSWORD_HASH
+- ADMIN_SESSION_SECRET
+
+Google Search Console verification without a rebuild
+The homepage is served by worker.js. That Worker reads GOOGLE_SITE_VERIFICATION at request time and, when the value is set, injects this tag into HTML responses if it is not already present:
+
+  <meta name="google-site-verification" content="YOUR_TOKEN" />
+
+BING_SITE_VERIFICATION works the same way for <meta name="msvalidate.01" />.
+
+To add the token later:
+1. Open the Worker the-craft-lance-web-7c91 in the Cloudflare dashboard.
+2. Go to Settings → Variables and Secrets.
+3. Add a plaintext variable named GOOGLE_SITE_VERIFICATION with the token from Search Console.
+4. Save. The next homepage request includes the tag. No new OpenNext build is required.
+
+You can also set it from a machine that already has Wrangler credentials:
+
+  npx wrangler versions secret put GOOGLE_SITE_VERIFICATION
+
+If the dashboard stores it as a plaintext var rather than a secret, that is also fine. The Worker reads env.GOOGLE_SITE_VERIFICATION either way.
+
+After the variable is saved, confirm with:
+
+  curl -s https://the-craft-lance-web-7c91.bos-videsh.workers.dev/ | grep google-site-verification
+
+Then finish verification in Google Search Console.
+
+Local preview
+  npx wrangler d1 migrations apply the-craft-lance-inquiries-7c91 --local
+  npx wrangler dev --local --port 8787
+
+Put dummy secrets in .dev.vars for contact and admin tests. To test verification locally, add GOOGLE_SITE_VERIFICATION=test-token to .dev.vars and reload the homepage.
+
+Deploy (owner only)
+  npx wrangler deploy
+
+Favicons
+- /favicon.ico is a real ICO containing 16, 32 and 48 px images of the V2.0 mark.
+- /icon.png is a 192 × 192 PNG, a square multiple of 48 px.
+
+Do not submit test inquiries to the live site.

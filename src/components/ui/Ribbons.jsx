@@ -28,8 +28,14 @@ const Ribbons = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({ dpr: window.devicePixelRatio || 2, alpha: true });
-    const gl = renderer.gl;
+    let renderer;
+    try {
+      renderer = new Renderer({ dpr: window.devicePixelRatio || 2, alpha: true });
+    } catch {
+      return;
+    }
+    const gl = renderer?.gl;
+    if (!gl) return;
     if (Array.isArray(backgroundColor) && backgroundColor.length === 4) {
       gl.clearColor(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
     } else {

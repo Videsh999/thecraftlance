@@ -28,9 +28,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative bg-white py-32 md:py-44 px-6 border-t border-[#D5E0F5]"
+      className="relative bg-white py-24 md:py-32 px-6 border-t border-[#D5E0F5]"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-x-28 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-x-16 items-center">
         {/* Left Column: Philosophy Description */}
         <div className="order-2 md:order-1">
           <FadeUp>
@@ -63,33 +63,26 @@ export default function About() {
           </FadeUp>
         </div>
  
-        {/* Right Column: Logo & Centered Notations */}
-        <div className="order-1 md:order-2 flex flex-col items-center justify-center">
+        <div className="order-1 md:order-2">
           <FadeUp delay={0.2} className="w-full">
-            <div className="relative w-full max-w-md mx-auto aspect-[16/9] md:aspect-square flex items-center justify-center">
-              <img 
-                src="/brand/logo-full-lockup.png" 
-                alt="The Craft Lance" 
+            <div className="w-full max-w-md mx-auto rounded-[28px] border border-[#D5E0F5] bg-[#F6F8FC] p-7 sm:p-8">
+              <img
+                src="/brand/logo-full-lockup.png"
+                alt="The Craft Lance"
                 className="w-full h-auto object-contain"
               />
-            </div>
-          </FadeUp>
-
-          {/* 2 notations centered below the image in laptop and mobile view */}
-          <div className="w-full max-w-md mx-auto mt-4 sm:mt-6">
-            <div className="grid grid-cols-2 gap-8 sm:gap-12">
-              {STATS.map((s, i) => (
-                <FadeUp key={i} delay={0.25 + i * 0.08}>
-                  <div className="border-t border-[#D5E0F5] pt-4 text-center">
+              <div className="grid grid-cols-2 gap-6 mt-6">
+                {STATS.map((s) => (
+                  <div key={s.label} className="border-t border-[#D5E0F5] pt-4 text-center">
                     <div className="text-3xl sm:text-4xl font-bold text-[#001957] mb-1">{s.value}</div>
                     <div className="text-[11px] sm:text-xs text-[#47556E] tracking-wide leading-snug">
                       {s.label}
                     </div>
                   </div>
-                </FadeUp>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          </FadeUp>
         </div>
       </div>
     </section>

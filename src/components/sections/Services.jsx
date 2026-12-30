@@ -1,8 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-
 const SERVICES = [
   {
     num: "01",
@@ -119,149 +116,73 @@ const WHY_US = [
 ];
 
 function ServiceCard({ svc, index }) {
-  const cardRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsFocused(entry.isIntersecting);
-      },
-      {
-        root: null,
-        // Active when card is centered in view
-        rootMargin: "-25% 0px -35% 0px",
-        threshold: 0.15,
-      }
-    );
-
-    observer.observe(el);
-    return () => observer.unobserve(el);
-  }, []);
-
-  const isActive = isFocused || isHovered;
-
-  const whiteTransition = isActive
-    ? { repeat: Infinity, ease: "linear", duration: 22 }
-    : { duration: 0 };
-
-  const redTransition = isActive
-    ? { repeat: Infinity, ease: "linear", duration: 17 }
-    : { duration: 0 };
+  const imageRight = index % 2 === 0;
 
   return (
-    <div
-      ref={cardRef}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="sticky top-[10vh] overflow-hidden rounded-[32px] md:rounded-[40px] bg-[#001957] text-white shadow-2xl border border-[#D5E0F5]"
+    <article
+      className="sticky top-[5.75rem] overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#001957] text-white shadow-[0_24px_60px_rgba(0,25,87,0.18)] border border-[#D5E0F5]"
       style={{
-        height: "65vh",
+        minHeight: "min(62vh, 560px)",
         zIndex: index + 1,
-        marginBottom: "4vh",
+        marginBottom: "1.25rem",
       }}
     >
-      {/* Card Background Portrait Image representing the Service */}
-      <div className="absolute inset-0 z-0 bg-[#001957]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={svc.img}
-          alt={svc.title}
-          className="w-full h-full object-cover object-center filter brightness-[0.72] contrast-[1.05]"
-          draggable={false}
-          loading="lazy"
-          decoding="async"
-        />
-        {/* Vignette overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001957]/90 via-[#001957]/50 to-transparent mix-blend-multiply" />
-      </div>
-
-      {/* Foreground Wavy Infinite Scrolling Title & Cursive text */}
-      <div className="absolute inset-x-0 top-1/4 z-10 pointer-events-none select-none overflow-visible">
-        {/* White blocky scrolling text path */}
-        <svg viewBox="0 0 1000 200" className="w-full overflow-visible h-28 md:h-38">
-          <path id={`curve-white-${index}`} d="M 0,100 C 250,30 750,170 1000,100" fill="none" stroke="none" />
-          <text className="font-display font-extrabold text-[3rem] md:text-[6.5rem] fill-white uppercase tracking-tight opacity-90">
-            <motion.textPath
-              href={`#curve-white-${index}`}
-              initial={{ startOffset: "0%" }}
-              animate={isActive ? { startOffset: ["0%", "-50%"] } : { startOffset: "0%" }}
-              transition={whiteTransition}
-            >
-              {svc.title} • {svc.title} •
-            </motion.textPath>
-          </text>
-        </svg>
-
-        {/* Overlapping accent script scrolling text path in reverse */}
-        <div className="relative -mt-14 md:-mt-20">
-          <svg viewBox="0 0 1000 200" className="w-full overflow-visible h-28 md:h-38">
-            <path id={`curve-red-${index}`} d="M 0,120 C 250,50 750,190 1000,120" fill="none" stroke="none" />
-            <text className="font-serif italic font-medium text-[2.2rem] md:text-[4.5rem] fill-[#9DB6FF] opacity-95">
-              <motion.textPath
-                href={`#curve-red-${index}`}
-                initial={{ startOffset: "-50%" }}
-                animate={isActive ? { startOffset: ["-50%", "0%"] } : { startOffset: "-50%" }}
-                transition={redTransition}
-              >
-                {svc.subtitle} • {svc.subtitle} •
-              </motion.textPath>
-            </text>
-          </svg>
-        </div>
-      </div>
-
-      {/* Content Box containing metadata and list of details */}
-      <div className="absolute bottom-6 left-6 right-6 md:bottom-8 md:left-10 md:right-10 z-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span className="font-mono text-xs text-[#9DB6FF] uppercase tracking-widest block mb-1">
-            Service {svc.num}
-          </span>
-          <h4 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
-            {svc.title}
-          </h4>
-        </div>
-
-        {/* Glassmorphism bullet points wrapper */}
-        <div className="bg-[#001957]/70 backdrop-blur-md rounded-2xl p-4 md:p-5 border border-white/15 max-w-sm">
-          <ul className="grid grid-cols-1 gap-1.5">
-            {svc.items.slice(0, 3).map((item) => (
-              <li key={item} className="text-sm md:text-base text-zinc-300 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#003DDA] shrink-0" />
+      <div className={`grid grid-cols-1 md:grid-cols-2 min-h-[min(62vh,560px)] ${imageRight ? "" : "md:[&>*:first-child]:order-2"}`}>
+        <div className="relative z-10 flex flex-col justify-between p-6 sm:p-8 md:p-10">
+          <div>
+            <span className="font-mono text-xs text-[#9DB6FF] uppercase tracking-widest block mb-3">
+              Service {svc.num}
+            </span>
+            <h3 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-white mb-2">
+              {svc.title}
+            </h3>
+            <p className="text-[#9DB6FF] text-base md:text-lg mb-6">{svc.subtitle}</p>
+          </div>
+          <ul className="grid grid-cols-1 gap-2.5">
+            {svc.items.slice(0, 4).map((item) => (
+              <li key={item} className="text-sm md:text-base text-white/90 flex items-center gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#9DB6FF] shrink-0" />
                 {item}
               </li>
             ))}
           </ul>
         </div>
+
+        <div className="relative min-h-[220px] md:min-h-full bg-[#003DDA]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={svc.img}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover"
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001957]/35 to-transparent" />
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 export default function Services() {
   return (
-    <section id="services" className="relative z-0 bg-[#F6F8FC] pt-24 md:pt-36 pb-20">
+    <section id="services" className="relative z-0 bg-[#F6F8FC] pt-24 md:pt-32 pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-10 flex flex-col md:flex-row gap-8 md:gap-16 relative">
-        {/* Sticky Vertical Title on the left */}
-        <div className="md:w-36 lg:w-44 shrink-0 flex flex-col items-center md:items-start pt-4 md:sticky md:top-[12vh] h-fit select-none">
+        <div className="md:w-36 lg:w-44 shrink-0 flex flex-col items-center md:items-start pt-4 md:sticky md:top-[6.5rem] h-fit select-none">
           <span className="text-[10px] text-[#003DDA] tracking-[0.35em] uppercase font-bold mb-4 block text-center md:text-left w-full">
             What We Do
           </span>
           <div className="flex flex-row md:flex-col items-center justify-center md:justify-start gap-2.5 sm:gap-3 md:gap-4 font-display text-[1.75rem] sm:text-[2rem] md:text-[2.2rem] lg:text-[2.8rem] font-black text-[#001957] leading-none uppercase opacity-20 w-full pt-1 md:pt-4">
             {"SERVICES".split("").map((char, index) => (
-              <span key={index} className="transition-all duration-300 hover:opacity-100 hover:text-[#003DDA] scale-x-[1.3] md:scale-x-[1.8] inline-block origin-center md:origin-left">
+              <span key={index} className="inline-block origin-center md:origin-left">
                 {char}
               </span>
             ))}
           </div>
         </div>
-        {/* Styled Service Cards stack */}
-        <div className="flex-1 max-w-5xl pt-16 md:pt-28">
-          <div className="relative space-y-12">
+        <div className="flex-1 max-w-5xl pt-8 md:pt-16">
+          <div className="relative">
             {SERVICES.map((svc, i) => (
               <ServiceCard key={svc.num} svc={svc} index={i} />
             ))}
@@ -269,7 +190,6 @@ export default function Services() {
         </div>
       </div>
 
-      {/* Industries and Why Us Section */}
       <div className="max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-20 pt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
           <div className="lg:col-span-7 rounded-[28px] bg-white border border-[#D5E0F5] p-7 md:p-9">

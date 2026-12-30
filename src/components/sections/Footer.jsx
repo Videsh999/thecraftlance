@@ -33,9 +33,9 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-[#F6F8FC] min-h-[520px] md:h-svh md:min-h-svh md:max-h-svh p-4 sm:p-5 md:p-6 flex"
+      className="bg-[#F6F8FC] p-4 sm:p-5 md:p-6"
     >
-      <div className="bg-[#001957] text-white rounded-[24px] sm:rounded-[28px] md:rounded-[32px] px-5 sm:px-8 md:px-10 lg:px-12 py-8 sm:py-9 md:py-10 h-full w-full overflow-hidden flex flex-col justify-between min-h-0">
+      <div className="bg-[#001957] text-white rounded-[24px] sm:rounded-[28px] md:rounded-[32px] px-5 sm:px-8 md:px-10 lg:px-12 py-8 sm:py-9 md:py-10 w-full overflow-hidden flex flex-col gap-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 shrink-0">
           <div className="lg:col-span-5">
             <img
@@ -85,7 +85,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/15 mt-auto pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
+        <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shrink-0">
           <p className="text-[11px] text-white/55">
             © 2026 The Craft Lance. All rights reserved.
           </p>
@@ -99,9 +99,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 md:pt-8 overflow-hidden shrink-0 flex items-center justify-start w-full">
+        <div className="overflow-hidden shrink-0 flex items-center justify-start w-full">
           <FuzzyText
-            fontSize="clamp(1.75rem, 8.5vw, 7.5rem)"
+            fontSize="clamp(1.6rem, 7vw, 5.5rem)"
             fontWeight={600}
             fontFamily="inherit"
             color="#FFFFFF"

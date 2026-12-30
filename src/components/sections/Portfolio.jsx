@@ -1,8 +1,5 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-
 const PROJECTS = [
   {
     id: 1,
@@ -47,8 +44,6 @@ const PROJECTS = [
   }
 ];
 
-const COUNT = PROJECTS.length;
-
 function ArrowUpRightIcon({ className = "" }) {
   return (
     <svg
@@ -69,44 +64,6 @@ function ArrowUpRightIcon({ className = "" }) {
   );
 }
 
-function ChevronLeftIcon({ className = "" }) {
-  return (
-    <svg
-      className={className}
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M15 18l-6-6 6-6" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon({ className = "" }) {
-  return (
-    <svg
-      className={className}
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M9 18l6-6-6-6" />
-    </svg>
-  );
-}
-
 function getProjectLink(project) {
   if (!project?.link) return null;
   if (/^https?:\/\//i.test(project.link)) return project.link;
@@ -114,80 +71,11 @@ function getProjectLink(project) {
 }
 
 export default function Portfolio() {
-  const containerRef = useRef(null);
-  const [currentProject, setCurrentProject] = useState(0);
-
-  const isMouseDown = useRef(false);
-  const startX = useRef(0);
-  const scrollLeftPos = useRef(0);
-
-  const handleScroll = () => {
-    if (!containerRef.current) return;
-    const container = containerRef.current;
-    const cards = container.querySelectorAll(".project-card");
-    if (!cards.length) return;
-
-    const style = window.getComputedStyle(container);
-    const paddingLeft = parseFloat(style.paddingLeft) || 24;
-
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    cards.forEach((card, idx) => {
-      const targetLeft = card.offsetLeft - paddingLeft;
-      const distance = Math.abs(container.scrollLeft - targetLeft);
-      if (distance < minDistance) {
-        minDistance = distance;
-        closestIndex = idx;
-      }
-    });
-
-    setCurrentProject(closestIndex);
-  };
-
-  const scrollToProject = (index) => {
-    if (!containerRef.current) return;
-    const container = containerRef.current;
-    const cards = container.querySelectorAll(".project-card");
-    if (cards[index]) {
-      const card = cards[index];
-      const style = window.getComputedStyle(container);
-      const paddingLeft = parseFloat(style.paddingLeft) || 24;
-      const targetLeft = card.offsetLeft - paddingLeft;
-
-      container.scrollTo({
-        left: targetLeft,
-        behavior: "smooth",
-      });
-      setCurrentProject(index);
-    }
-  };
-
-  const handleMouseDown = (e) => {
-    if (!containerRef.current) return;
-    isMouseDown.current = true;
-    startX.current = e.pageX - containerRef.current.offsetLeft;
-    scrollLeftPos.current = containerRef.current.scrollLeft;
-  };
-
-  const handleMouseLeaveOrUp = () => {
-    isMouseDown.current = false;
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isMouseDown.current || !containerRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - containerRef.current.offsetLeft;
-    const walk = (x - startX.current) * 1.5;
-    containerRef.current.scrollLeft = scrollLeftPos.current - walk;
-  };
-
   return (
     <section
       id="work"
-      className="relative w-full py-16 sm:py-24 md:py-28 bg-[#EDF2FF] text-[#001957] select-none overflow-hidden"
+      className="relative w-full py-16 sm:py-24 md:py-28 bg-[#EDF2FF] text-[#001957] overflow-hidden"
     >
-      {/* Grid Lines Background */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
@@ -199,7 +87,6 @@ export default function Portfolio() {
           backgroundPosition: "center center",
         }}
       />
-      {/* Subtle Ambient Radial Glow */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
@@ -207,143 +94,93 @@ export default function Portfolio() {
         }}
       />
 
-      {/* Main Content Layout Container */}
-      <div className="relative z-10 flex flex-col justify-between w-full">
-        {/* Header Bar */}
-        <div className="flex items-end justify-between px-6 md:px-16 lg:px-24 mb-8 sm:mb-12">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="h-2 w-2 rounded-full bg-[#003DDA] animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#47556E] font-mono">
-                Selected Projects
-              </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#001957]">
-              Our Work
-            </h2>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10">
+        <div className="mb-8 sm:mb-12">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="h-2 w-2 rounded-full bg-[#003DDA]" />
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#47556E] font-mono">
+              Selected Projects
+            </span>
           </div>
-
-          {/* Navigation Controls & Counter */}
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-1.5 font-mono text-sm tracking-widest text-[#47556E] bg-white px-4 py-2 rounded-full border border-[#D5E0F5] backdrop-blur-md">
-              <span className="text-[#001957] font-bold">
-                {String(currentProject + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[#003DDA]">/</span>
-              <span>{String(COUNT).padStart(2, "0")}</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => scrollToProject(Math.max(0, currentProject - 1))}
-                disabled={currentProject === 0}
-                aria-label="Previous project"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D5E0F5] bg-white text-[#001957] backdrop-blur-md transition-all duration-300 hover:border-[#003DDA] hover:bg-[#EDF2FF] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#D5E0F5] disabled:hover:bg-white"
-              >
-                <ChevronLeftIcon />
-              </button>
-              <button
-                onClick={() => scrollToProject(Math.min(COUNT - 1, currentProject + 1))}
-                disabled={currentProject === COUNT - 1}
-                aria-label="Next project"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D5E0F5] bg-white text-[#001957] backdrop-blur-md transition-all duration-300 hover:border-[#003DDA] hover:bg-[#EDF2FF] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#D5E0F5] disabled:hover:bg-white"
-              >
-                <ChevronRightIcon />
-              </button>
-            </div>
-          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#001957]">
+            Our Work
+          </h2>
         </div>
 
-        {/* Horizontal Scroll Track Container */}
-        <div
-          ref={containerRef}
-          onScroll={handleScroll}
-          onMouseDown={handleMouseDown}
-          onMouseLeave={handleMouseLeaveOrUp}
-          onMouseUp={handleMouseLeaveOrUp}
-          onMouseMove={handleMouseMove}
-          className="relative w-full overflow-x-auto scroll-smooth scroll-pl-6 md:scroll-pl-16 lg:scroll-pl-24 px-6 md:px-16 lg:px-24 scrollbar-none snap-x snap-mandatory py-4 cursor-grab active:cursor-grabbing"
-        >
-          <div className="flex items-center gap-6 sm:gap-8 md:gap-10 w-max pr-6 md:pr-16 lg:pr-24">
-            {PROJECTS.map((project, index) => {
-              const link = getProjectLink(project);
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {PROJECTS.map((project, index) => {
+            const link = getProjectLink(project);
+            const featured = index === 0;
 
-              return (
-                <div
-                  key={project.id}
-                  className="project-card snap-start group relative flex flex-col justify-between w-[85vw] sm:w-[460px] md:w-[540px] lg:w-[600px] shrink-0 h-[480px] sm:h-[520px] rounded-[2rem] border border-[#D5E0F5] bg-[#001957] backdrop-blur-xl overflow-hidden shadow-2xl p-6 sm:p-8 lg:p-10 transition-all duration-500 hover:border-[#9DB6FF]/50 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
-                >
-                  {/* Image Background & Overlay */}
-                  <div className="absolute inset-0 z-0 overflow-hidden">
-                    {project.banner ? (
-                      <div className="relative w-full h-full flex flex-col items-center justify-start pt-16 sm:pt-20 px-6 sm:px-10 bg-[#001957]">
-                        {/* Luxury ambient radial glow */}
-                        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-44 bg-[#003DDA]/15 rounded-full blur-3xl pointer-events-none" />
-                        
-                        {/* Banner Frame */}
-                        <div className="relative w-full max-w-[360px] flex items-center justify-center py-7 px-8 rounded-2xl border border-white/15 bg-[#001957]/80 backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:border-[#9DB6FF]/50 group-hover:bg-[#001957] group-hover:scale-[1.03]">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={project.img}
-                            alt={project.name}
-                            className="w-full h-auto max-h-14 sm:max-h-16 object-contain drop-shadow-[0_4px_20px_rgba(255,255,255,0.25)]"
-                            draggable={false}
-                          />
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/85 to-transparent pointer-events-none" />
-                      </div>
-                    ) : (
-                      <>
+            return (
+              <article
+                key={project.id}
+                className={`group relative flex flex-col justify-between min-h-[360px] sm:min-h-[420px] rounded-[2rem] border border-[#D5E0F5] bg-[#001957] overflow-hidden shadow-[0_18px_50px_rgba(0,25,87,0.12)] p-6 sm:p-8 ${featured ? "md:col-span-2 md:min-h-[460px]" : ""}`}
+              >
+                <div className="absolute inset-0 z-0 overflow-hidden">
+                  {project.banner ? (
+                    <div className="relative w-full h-full flex flex-col items-center justify-start pt-16 sm:pt-20 px-6 sm:px-10 bg-[#001957]">
+                      <div className="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-44 bg-[#003DDA]/20 rounded-full blur-3xl pointer-events-none" />
+                      <div className="relative w-full max-w-[360px] flex items-center justify-center py-7 px-8 rounded-2xl border border-white/15 bg-[#001957]/80">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={project.img}
                           alt={project.name}
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="w-full h-auto max-h-14 sm:max-h-16 object-contain"
                           draggable={false}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/75 to-[#001957]/40 transition-opacity duration-500 group-hover:opacity-90" />
-                      </>
-                    )}
-                  </div>
-
-                  {/* Card Top Row */}
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-mono text-xs tracking-widest text-zinc-300 font-semibold bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur-md">
-                      {project.tag}
-                    </span>
-                    <span className="font-mono text-xs text-zinc-400 tracking-widest font-semibold bg-[#001957]/80 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  {/* Card Bottom Row */}
-                  <div className="relative z-10 mt-auto pt-6">
-                    <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight transition-colors duration-300">
-                      {project.name}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-zinc-300 line-clamp-3 leading-relaxed max-w-lg">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                      <a
-                        href={link || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View live project ${project.name}`}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white transition-colors"
-                      >
-                        <span>Explore Project</span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black group-hover:translate-x-1 group-hover:-translate-y-0.5">
-                          <ArrowUpRightIcon />
-                        </span>
-                      </a>
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/85 to-transparent pointer-events-none" />
                     </div>
+                  ) : (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.img}
+                        alt={project.name}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        draggable={false}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/75 to-[#001957]/35" />
+                    </>
+                  )}
+                </div>
+
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-widest text-white font-semibold bg-white/10 border border-white/15 px-3 py-1.5 rounded-full">
+                    {project.tag}
+                  </span>
+                  <span className="font-mono text-xs text-white/80 tracking-widest font-semibold bg-[#001957]/80 border border-white/10 px-3 py-1.5 rounded-full">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div className="relative z-10 mt-auto pt-6">
+                  <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-white/85 leading-relaxed max-w-2xl">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                    <a
+                      href={link || "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View live project ${project.name}`}
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white"
+                    >
+                      <span>Explore Project</span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#001957]">
+                        <ArrowUpRightIcon />
+                      </span>
+                    </a>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
