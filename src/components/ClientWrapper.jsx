@@ -11,13 +11,31 @@ import Navbar from "@/components/ui/Navbar";
 import Ribbons from "@/components/ui/Ribbons";
 
 import Hero from "@/components/sections/Hero";
+import HomeIntro from "@/components/sections/HomeIntro";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Process from "@/components/sections/Process";
 import Portfolio from "@/components/sections/Portfolio";
 import Testimonials from "@/components/sections/Testimonials";
-import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
+
+function HomeContent() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <HomeIntro />
+        <About />
+        <Portfolio />
+        <Services />
+        <Process />
+        <Testimonials />
+      </main>
+      <Footer />
+    </>
+  );
+}
 
 export default function ClientWrapper() {
   const [ready, setReady] = useState(false);
@@ -53,15 +71,13 @@ export default function ClientWrapper() {
 
   return (
     <>
-      {/* Always-present layer — grain + custom cursor */}
       <NoiseOverlay />
       <CustomCursor />
 
-      {/* Fullscreen Ribbons cursor effect — desktop only */}
-      <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block" style={{ mixBlendMode: 'difference' }}>
+      <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block" style={{ mixBlendMode: "difference" }}>
         <Ribbons
           baseThickness={8}
-          colors={['#ffffff']}
+          colors={["#ffffff"]}
           speedMultiplier={0.38}
           maxAge={400}
           enableFade={false}
@@ -69,30 +85,26 @@ export default function ClientWrapper() {
         />
       </div>
 
-      {/* Preloader — sweeps away then triggers ready */}
       <Preloader onComplete={() => setReady(true)} />
 
-      {/* Page content fades in after preloader exits */}
-      {ready && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
+      <motion.div
+        data-home-content
+        initial={false}
+        animate={{ opacity: ready ? 1 : 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        aria-hidden={!ready}
+      >
+        {ready ? (
           <SmoothScroll>
-            <Navbar />
-            <main>
-              <Hero />
-              <About />
-              <Portfolio />
-              <Services />
-              <Process />
-              <Testimonials />
-            </main>
-            <Footer />
+            <HomeContent />
           </SmoothScroll>
-        </motion.div>
-      )}
+        ) : (
+          <HomeContent />
+        )}
+      </motion.div>
+      <noscript>
+        <style>{`[data-home-content]{opacity:1!important}`}</style>
+      </noscript>
     </>
   );
 }

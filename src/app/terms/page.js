@@ -1,19 +1,29 @@
-"use client";
+import SiteChrome from "@/components/layout/SiteChrome";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbNode, graph, pageMetadata } from "@/lib/seo";
 
-import Navbar from "@/components/ui/Navbar";
-import Footer from "@/components/sections/Footer";
-import NoiseOverlay from "@/components/ui/NoiseOverlay";
-import CustomCursor from "@/components/ui/CustomCursor";
+export const metadata = pageMetadata({
+  title: "Terms of Service | The Craft Lance",
+  description:
+    "Terms of Service for The Craft Lance website, covering use of the site, services, intellectual property and liability.",
+  path: "/terms",
+  image: "/og/terms.png",
+});
 
 export default function TermsPage() {
   return (
-    <>
-      <NoiseOverlay />
-      <CustomCursor />
-      <Navbar />
-      <main className="bg-black text-white min-h-screen pt-32 pb-20 px-6 md:px-14">
+    <SiteChrome>
+      <JsonLd
+        data={graph([
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Terms of Service", path: "/terms" },
+          ]),
+        ])}
+      />
+      <main id="main" className="bg-black text-white min-h-screen pt-32 pb-20 px-6 md:px-14">
         <div className="max-w-3xl mx-auto">
-          <span className="text-[10px] text-orange-500 tracking-[0.35em] uppercase mb-4 block font-semibold">
+          <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-4 block font-semibold">
             Legal
           </span>
           <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-8">
@@ -59,7 +69,6 @@ export default function TermsPage() {
           </div>
         </div>
       </main>
-      <Footer />
-    </>
+    </SiteChrome>
   );
 }

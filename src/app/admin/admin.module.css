@@ -14,7 +14,7 @@
 .shell input, .shell select { background: #111217; border: 1px solid #52525b; color: #fafafa; border-radius: 8px; padding: 10px 12px; }
 .shell button { background: #f4f4f5; color: #18181b; font-weight: 650; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
 .shell button:disabled { opacity: .6; cursor: wait; }
-.shell :focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
+.shell :focus-visible { outline: 2px solid #9DB6FF; outline-offset: 3px; }
 .error { color: #fca5a5; margin-bottom: 16px; }
 .list { display: grid; gap: 14px; margin-bottom: 20px; }
 .meta { margin: 14px 0 8px; }

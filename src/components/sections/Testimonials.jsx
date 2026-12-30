@@ -71,7 +71,7 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-16 px-4 md:px-0">
           <FadeUp>
-            <span className="text-[10px] text-orange-500 tracking-[0.35em] uppercase mb-4 block">
+            <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-4 block">
               What They Say
             </span>
           </FadeUp>
@@ -95,7 +95,7 @@ export default function Testimonials() {
             {TESTIMONIALS.map((t, i) => (
               <div 
                 key={`orig-${i}`} 
-                className="w-[350px] md:w-[420px] shrink-0 bg-zinc-950/40 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-orange-500/30"
+                className="w-[350px] md:w-[420px] shrink-0 bg-zinc-950/40 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#9DB6FF]/30"
               >
                 <div>
                   <div className="font-display text-5xl text-zinc-800 leading-none mb-6 select-none">
@@ -122,7 +122,7 @@ export default function Testimonials() {
             {TESTIMONIALS.map((t, i) => (
               <div 
                 key={`dup-${i}`} 
-                className="w-[350px] md:w-[420px] shrink-0 bg-zinc-950/40 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-orange-500/30"
+                className="w-[350px] md:w-[420px] shrink-0 bg-zinc-950/40 border border-white/10 rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#9DB6FF]/30"
               >
                 <div>
                   <div className="font-display text-5xl text-zinc-800 leading-none mb-6 select-none">

@@ -52,7 +52,7 @@ export default function Contact() {
         {/* Left Column Info */}
         <div className="lg:col-span-5 flex flex-col justify-between">
           <div>
-            <span className="text-[10px] text-orange-500 tracking-[0.35em] uppercase mb-4 block font-semibold">
+            <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-4 block font-semibold">
               Contact Us
             </span>
             <h2 className="font-display text-4xl md:text-5xl lg:text-6.5xl font-medium tracking-tight leading-[1.05] mb-6 text-white">
@@ -66,7 +66,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
             <a 
               href="tel:+916305003695"
-              className="flex items-center gap-2 text-zinc-400 hover:text-orange-500 transition-colors py-2 pl-3 pr-4 bg-zinc-900/40 rounded-full border border-white/10 hover:border-orange-500/50 text-sm font-medium"
+              className="flex items-center gap-2 text-zinc-400 hover:text-[#9DB6FF] transition-colors py-2 pl-3 pr-4 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50 text-sm font-medium"
               aria-label="Call Us"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -78,7 +78,7 @@ export default function Contact() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=thecraftlance@gmail.com" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-orange-500 transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-orange-500/50"
+              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
               aria-label="Email Us"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -90,7 +90,7 @@ export default function Contact() {
               href="https://www.instagram.com/thecraftlance/" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-orange-500 transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-orange-500/50"
+              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
               aria-label="Instagram"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -103,7 +103,7 @@ export default function Contact() {
               href="https://www.linkedin.com/in/the-craft-lance-050694429/" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-orange-500 transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-orange-500/50"
+              className="text-zinc-400 hover:text-[#9DB6FF] transition-colors p-2 bg-zinc-900/40 rounded-full border border-white/10 hover:border-[#9DB6FF]/50"
               aria-label="LinkedIn"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -127,7 +127,7 @@ export default function Contact() {
                   id="name"
                   required
                   placeholder="John Doe"
-                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors"
+                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-2">
@@ -140,7 +140,7 @@ export default function Contact() {
                   pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
                   title="Please enter a valid email address with an @ symbol"
                   placeholder="john@example.com"
-                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors"
+                  className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
                 />
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function Contact() {
                 minLength="10"
                 title="Please enter exactly 10 digits"
                 placeholder="9876543210"
-                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors"
+                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors"
               />
             </div>
 
@@ -171,7 +171,7 @@ export default function Contact() {
                     onClick={() => setProjectType(type)}
                     className={`text-xs px-4 py-2.5 rounded-full border transition-all duration-300 cursor-pointer ${
                       projectType === type
-                        ? "bg-orange-500 border-orange-500 text-black font-semibold"
+                        ? "bg-[#003DDA] border-[#003DDA] text-white font-semibold"
                         : "bg-zinc-950/40 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
                     }`}
                   >
@@ -191,7 +191,7 @@ export default function Contact() {
                 required
                 rows={4}
                 placeholder="Tell us about your project, goals, and timeline..."
-                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-orange-500 transition-colors resize-none"
+                className="w-full bg-zinc-950/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#9DB6FF] transition-colors resize-none"
               />
             </div>
 
@@ -201,7 +201,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-white hover:bg-orange-500 text-black font-semibold text-sm py-4 rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
+              className="w-full bg-white hover:bg-[#003DDA] hover:text-white text-black font-semibold text-sm py-4 rounded-xl transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex justify-center items-center gap-2"
             >
               {isLoading ? (
                 <>
@@ -248,7 +248,7 @@ export default function Contact() {
               </p>
               <button
                 onClick={() => setShowModal(false)}
-                className="w-full bg-white text-black font-semibold text-sm py-3.5 rounded-xl hover:bg-orange-500 transition-colors duration-300"
+                className="w-full bg-white text-black font-semibold text-sm py-3.5 rounded-xl hover:bg-[#003DDA] hover:text-white transition-colors duration-300"
               >
                 Close
               </button>

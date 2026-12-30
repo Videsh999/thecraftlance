@@ -6,12 +6,15 @@ import FuzzyText from "@/components/ui/FuzzyText";
 const RESOURCES = [
   { label: "Projects", href: "/#work" },
   { label: "Process", href: "/#process" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
 
 const COMPANY = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
+  { label: "About The Craft Lance", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Find us on Google", href: "https://www.google.com/maps?cid=1665971029209391289" },
 ];
 
 const CONNECT = [
@@ -35,6 +38,13 @@ export default function Footer() {
       <div className="bg-[#141414] text-[#F5F2ED] rounded-[24px] sm:rounded-[28px] md:rounded-[32px] px-5 sm:px-8 md:px-10 lg:px-12 py-8 sm:py-9 md:py-10 h-full w-full overflow-hidden flex flex-col justify-between min-h-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 shrink-0">
           <div className="lg:col-span-5">
+            <img
+              src="/brand/logo-full-lockup-white.png"
+              alt="The Craft Lance"
+              width={220}
+              height={129}
+              className="h-16 w-auto mb-5 object-contain object-left"
+            />
             <h2 className="font-display text-[clamp(1.75rem,3.8vw,3rem)] font-medium leading-[1.15] tracking-tight max-w-md mb-5">
               Let&apos;s Turn Your Idea Into Reality
               <Dot />
@@ -63,7 +73,7 @@ export default function Footer() {
                     <li key={l.label}>
                       <a
                         href={l.href}
-                        className="text-xs md:text-sm text-[#F5F2ED]/75 hover:text-white transition-colors break-all"
+                        className="text-xs md:text-sm text-[#F5F2ED]/75 hover:text-white transition-colors break-words"
                       >
                         {l.label}
                       </a>

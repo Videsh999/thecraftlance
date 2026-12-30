@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -15,21 +16,54 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const google = process.env.GOOGLE_SITE_VERIFICATION;
+const bing = process.env.BING_SITE_VERIFICATION;
+
 export const metadata = {
-  title: "The Craft Lance — Premium Digital Agency",
-  description:
-    "We design, engineer, and launch web services that transform innovative ideas into scalable products.",
-  keywords:
-    "digital agency, web development, UI/UX design, branding, AI solutions",
-  icons: {
-    icon: "/logo.png",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "The Craft Lance — Official Website | Digital Agency in Hyderabad",
+    template: "%s | The Craft Lance",
   },
+  description:
+    "The Craft Lance, founded by Videsh Thota, is based in Hyderabad and works with clients internationally. Explore our websites, web applications, AI, automation and digital marketing.",
+  applicationName: SITE.name,
+  authors: [{ name: SITE.founder.name }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: SITE.locale,
+    url: "/",
+    title: "The Craft Lance — Official Website | Digital Agency in Hyderabad",
+    description:
+      "The Craft Lance, founded by Videsh Thota, is based in Hyderabad and works with clients internationally.",
+    images: [{ url: SITE.ogDefault, width: 1200, height: 630, alt: SITE.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Craft Lance — Official Website | Digital Agency in Hyderabad",
+    description:
+      "The Craft Lance, founded by Videsh Thota, is based in Hyderabad and works with clients internationally.",
+    images: [SITE.ogDefault],
+  },
+  robots: { index: true, follow: true },
+  ...(google || bing
+    ? {
+        verification: {
+          ...(google ? { google } : {}),
+          ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
-      <body className="bg-white text-[#111] overflow-x-hidden">{children}</body>
+      <body className="bg-black text-white overflow-x-hidden">{children}</body>
     </html>
   );
 }

@@ -11,6 +11,7 @@ export default function Hero() {
     <section id="home" className="relative w-full bg-black">
       <ScrollExpand
         src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80"
+        alt="Earth from space, used as a decorative hero image"
         title={<>THE CRAFT<br className="md:hidden" /> LANCE</>}
         scrollHint="SCROLL TO EXPLORE"
         useWindowScroll

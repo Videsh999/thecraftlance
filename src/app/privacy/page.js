@@ -1,19 +1,29 @@
-"use client";
+import SiteChrome from "@/components/layout/SiteChrome";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbNode, graph, pageMetadata } from "@/lib/seo";
 
-import Navbar from "@/components/ui/Navbar";
-import Footer from "@/components/sections/Footer";
-import NoiseOverlay from "@/components/ui/NoiseOverlay";
-import CustomCursor from "@/components/ui/CustomCursor";
+export const metadata = pageMetadata({
+  title: "Privacy Policy | The Craft Lance",
+  description:
+    "How The Craft Lance collects and uses information from the contact form and email, and how to reach us about privacy questions.",
+  path: "/privacy",
+  image: "/og/privacy.png",
+});
 
 export default function PrivacyPage() {
   return (
-    <>
-      <NoiseOverlay />
-      <CustomCursor />
-      <Navbar />
-      <main className="bg-black text-white min-h-screen pt-32 pb-20 px-6 md:px-14">
+    <SiteChrome>
+      <JsonLd
+        data={graph([
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy" },
+          ]),
+        ])}
+      />
+      <main id="main" className="bg-black text-white min-h-screen pt-32 pb-20 px-6 md:px-14">
         <div className="max-w-3xl mx-auto">
-          <span className="text-[10px] text-orange-500 tracking-[0.35em] uppercase mb-4 block font-semibold">
+          <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-4 block font-semibold">
             Legal
           </span>
           <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-8">
@@ -54,7 +64,7 @@ export default function PrivacyPage() {
               <h2 className="text-lg md:text-xl font-bold text-white tracking-tight">5. Contact Us</h2>
               <p>
                 If you have any questions or concerns about this Privacy Policy, please contact us at:{" "}
-                <a href="mailto:thecraftlance@gmail.com" className="text-orange-500 hover:underline">
+                <a href="mailto:thecraftlance@gmail.com" className="text-[#9DB6FF] hover:underline">
                   thecraftlance@gmail.com
                 </a>
               </p>
@@ -62,7 +72,6 @@ export default function PrivacyPage() {
           </div>
         </div>
       </main>
-      <Footer />
-    </>
+    </SiteChrome>
   );
 }

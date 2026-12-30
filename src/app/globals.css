@@ -10,7 +10,12 @@
   --foreground: #ffffff;
   --surface: #111111;
   --muted: #a1a1aa;
-  --accent: #f97316;
+  --accent: #003DDA;
+  --accent-on-dark: #9DB6FF;
+  --navy: #001957;
+  --ice: #EDF2FF;
+  --neutral: #F6F8FC;
+  --slate: #47556E;
   --line: #27272a;
 }
 
@@ -216,7 +221,7 @@ body {
   color: #d4d4d8 !important;
 }
 .light-theme #services .sticky .bg-black\/60 span {
-  background-color: #f97316 !important;
+  background-color: #003DDA !important;
 }
 
 /* Force Hero section content to remain bright white/high-contrast in all themes */

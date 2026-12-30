@@ -34,7 +34,7 @@ export default function About() {
         {/* Left Column: Philosophy Description */}
         <div className="order-2 md:order-1">
           <FadeUp>
-            <span className="text-[10px] text-orange-500 tracking-[0.35em] uppercase mb-6 block">
+            <span className="text-[10px] text-[#9DB6FF] tracking-[0.35em] uppercase mb-6 block">
               Our Philosophy
             </span>
           </FadeUp>
@@ -57,7 +57,7 @@ export default function About() {
               translate bold ideas into unforgettable digital realities.
             </p>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-xs font-mono text-zinc-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#003DDA]" />
               <span>100% Customer Satisfaction</span>
             </div>
           </FadeUp>

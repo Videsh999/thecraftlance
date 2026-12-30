@@ -119,7 +119,7 @@ export default function Process() {
       <div className="max-w-7xl mx-auto relative">
         {/* Section Header */}
         <div className="mb-28 text-center max-w-4xl mx-auto">
-          <span className="text-[10px] text-orange-500 font-semibold tracking-[0.35em] uppercase mb-4 block">
+          <span className="text-[10px] text-[#9DB6FF] font-semibold tracking-[0.35em] uppercase mb-4 block">
             How We Work
           </span>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight text-white mb-6">
@@ -150,7 +150,7 @@ export default function Process() {
             <g ref={cursorRef}>
               <path
                 d="M -6,-10 L 14,0 L -6,10 L -2,0 Z"
-                fill="#84cc16"
+                fill="#003DDA"
                 stroke="#ffffff"
                 strokeWidth="1.5"
               />
@@ -192,7 +192,7 @@ export default function Process() {
                           animate={{ opacity: 1, scale: 1, y: 0 }}
                           exit={{ opacity: 0, scale: 0.8, y: 15 }}
                           transition={{ duration: 0.4, ease: "easeOut" }}
-                          className="absolute top-full left-0 mt-4 md:mt-6 w-36 h-24 sm:w-48 sm:h-32 md:w-64 md:h-48 overflow-hidden rounded-xl md:rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(132,204,22,0.15)] z-20 pointer-events-none"
+                          className="absolute top-full left-0 mt-4 md:mt-6 w-36 h-24 sm:w-48 sm:h-32 md:w-64 md:h-48 overflow-hidden rounded-xl md:rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(0,61,218,0.18)] z-20 pointer-events-none"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
