@@ -185,15 +185,15 @@ export default function Portfolio() {
   return (
     <section
       id="work"
-      className="relative w-full py-16 sm:py-24 md:py-28 bg-black text-zinc-50 select-none overflow-hidden"
+      className="relative w-full py-16 sm:py-24 md:py-28 bg-[#EDF2FF] text-[#001957] select-none overflow-hidden"
     >
       {/* Grid Lines Background */}
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
           backgroundImage: `
-            linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)
+            linear-gradient(to right, rgba(0, 25, 87, 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 25, 87, 0.08) 1px, transparent 1px)
           `,
           backgroundSize: "60px 60px",
           backgroundPosition: "center center",
@@ -203,7 +203,7 @@ export default function Portfolio() {
       <div
         className="absolute inset-0 pointer-events-none z-0"
         style={{
-          background: "radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 70%)"
+          background: "radial-gradient(circle at 50% 50%, rgba(0, 61, 218, 0.08) 0%, transparent 70%)"
         }}
       />
 
@@ -213,23 +213,23 @@ export default function Portfolio() {
         <div className="flex items-end justify-between px-6 md:px-16 lg:px-24 mb-8 sm:mb-12">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 font-mono">
+              <span className="h-2 w-2 rounded-full bg-[#003DDA] animate-pulse" />
+              <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#47556E] font-mono">
                 Selected Projects
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#001957]">
               Our Work
             </h2>
           </div>
 
           {/* Navigation Controls & Counter */}
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-1.5 font-mono text-sm tracking-widest text-zinc-400 bg-zinc-900/80 px-4 py-2 rounded-full border border-white/10 backdrop-blur-md">
-              <span className="text-white font-bold">
+            <div className="hidden sm:flex items-center gap-1.5 font-mono text-sm tracking-widest text-[#47556E] bg-white px-4 py-2 rounded-full border border-[#D5E0F5] backdrop-blur-md">
+              <span className="text-[#001957] font-bold">
                 {String(currentProject + 1).padStart(2, "0")}
               </span>
-              <span className="text-zinc-600">/</span>
+              <span className="text-[#003DDA]">/</span>
               <span>{String(COUNT).padStart(2, "0")}</span>
             </div>
 
@@ -238,7 +238,7 @@ export default function Portfolio() {
                 onClick={() => scrollToProject(Math.max(0, currentProject - 1))}
                 disabled={currentProject === 0}
                 aria-label="Previous project"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-zinc-900/80 text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/10 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-white/15 disabled:hover:bg-zinc-900/80"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D5E0F5] bg-white text-[#001957] backdrop-blur-md transition-all duration-300 hover:border-[#003DDA] hover:bg-[#EDF2FF] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#D5E0F5] disabled:hover:bg-white"
               >
                 <ChevronLeftIcon />
               </button>
@@ -246,7 +246,7 @@ export default function Portfolio() {
                 onClick={() => scrollToProject(Math.min(COUNT - 1, currentProject + 1))}
                 disabled={currentProject === COUNT - 1}
                 aria-label="Next project"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-zinc-900/80 text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/10 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-white/15 disabled:hover:bg-zinc-900/80"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D5E0F5] bg-white text-[#001957] backdrop-blur-md transition-all duration-300 hover:border-[#003DDA] hover:bg-[#EDF2FF] active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-[#D5E0F5] disabled:hover:bg-white"
               >
                 <ChevronRightIcon />
               </button>
@@ -271,17 +271,17 @@ export default function Portfolio() {
               return (
                 <div
                   key={project.id}
-                  className="project-card snap-start group relative flex flex-col justify-between w-[85vw] sm:w-[460px] md:w-[540px] lg:w-[600px] shrink-0 h-[480px] sm:h-[520px] rounded-[2rem] border border-white/10 bg-zinc-950/80 backdrop-blur-xl overflow-hidden shadow-2xl p-6 sm:p-8 lg:p-10 transition-all duration-500 hover:border-white/30 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
+                  className="project-card snap-start group relative flex flex-col justify-between w-[85vw] sm:w-[460px] md:w-[540px] lg:w-[600px] shrink-0 h-[480px] sm:h-[520px] rounded-[2rem] border border-[#D5E0F5] bg-[#001957] backdrop-blur-xl overflow-hidden shadow-2xl p-6 sm:p-8 lg:p-10 transition-all duration-500 hover:border-[#9DB6FF]/50 hover:shadow-[0_20px_60px_rgba(255,255,255,0.06)]"
                 >
                   {/* Image Background & Overlay */}
                   <div className="absolute inset-0 z-0 overflow-hidden">
                     {project.banner ? (
-                      <div className="relative w-full h-full flex flex-col items-center justify-start pt-16 sm:pt-20 px-6 sm:px-10 bg-zinc-950">
+                      <div className="relative w-full h-full flex flex-col items-center justify-start pt-16 sm:pt-20 px-6 sm:px-10 bg-[#001957]">
                         {/* Luxury ambient radial glow */}
-                        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-44 bg-amber-400/[0.08] rounded-full blur-3xl pointer-events-none" />
+                        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-80 h-44 bg-[#003DDA]/15 rounded-full blur-3xl pointer-events-none" />
                         
                         {/* Banner Frame */}
-                        <div className="relative w-full max-w-[360px] flex items-center justify-center py-7 px-8 rounded-2xl border border-white/15 bg-black/60 backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:border-white/30 group-hover:bg-black/80 group-hover:scale-[1.03]">
+                        <div className="relative w-full max-w-[360px] flex items-center justify-center py-7 px-8 rounded-2xl border border-white/15 bg-[#001957]/80 backdrop-blur-md shadow-2xl transition-all duration-500 group-hover:border-[#9DB6FF]/50 group-hover:bg-[#001957] group-hover:scale-[1.03]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={project.img}
@@ -290,7 +290,7 @@ export default function Portfolio() {
                             draggable={false}
                           />
                         </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/85 to-transparent pointer-events-none" />
                       </div>
                     ) : (
                       <>
@@ -301,7 +301,7 @@ export default function Portfolio() {
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           draggable={false}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/40 transition-opacity duration-500 group-hover:opacity-90" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#001957] via-[#001957]/75 to-[#001957]/40 transition-opacity duration-500 group-hover:opacity-90" />
                       </>
                     )}
                   </div>
@@ -311,7 +311,7 @@ export default function Portfolio() {
                     <span className="font-mono text-xs tracking-widest text-zinc-300 font-semibold bg-white/10 border border-white/15 px-3 py-1.5 rounded-full backdrop-blur-md">
                       {project.tag}
                     </span>
-                    <span className="font-mono text-xs text-zinc-400 tracking-widest font-semibold bg-black/60 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
+                    <span className="font-mono text-xs text-zinc-400 tracking-widest font-semibold bg-[#001957]/80 border border-white/10 px-3 py-1.5 rounded-full backdrop-blur-md">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>

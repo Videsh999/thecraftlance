@@ -36,6 +36,15 @@
   will-change: clip-path;
 }
 
+.scroll-expand__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 61, 218, 0.18), rgba(0, 25, 87, 0.28));
+  mix-blend-mode: multiply;
+}
+
 .scroll-expand__media {
   position: absolute;
   inset: 0;
@@ -52,7 +61,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.35));
+  background: linear-gradient(to top, rgba(0, 25, 87, 0.82), rgba(0, 61, 218, 0.18) 45%, rgba(0, 25, 87, 0.42));
   opacity: 0;
 }
 
@@ -81,7 +90,7 @@
   letter-spacing: normal;
   line-height: 0.92;
   color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 24px rgba(0, 25, 87, 0.55);
   pointer-events: none;
   will-change: opacity, transform;
   transform-origin: top left;

@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# The Craft Lance
 
-## Getting Started
+Official website for The Craft Lance, a digital studio founded by Videsh Thota and based in Hyderabad.
 
-First, run the development server:
+This repository is the source of truth for the Cloudflare Worker `the-craft-lance-web-7c91`.
+
+Canonical site URL is set in `src/lib/site.js` as `SITE_URL`. Change that one value if a custom domain is added later, then rebuild.
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npx wrangler d1 migrations apply the-craft-lance-inquiries-7c91 --local
+npm run preview
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a local `.dev.vars` file for dummy secrets when testing contact and admin. Do not commit `.dev.vars`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Required secret names:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `EMAIL_USER`
+- `EMAIL_PASS`
+- `ADMIN_PASSWORD_HASH`
+- `ADMIN_SESSION_SECRET`
 
-## Learn More
+Optional verification tags, omitted when unset:
 
-To learn more about Next.js, take a look at the following resources:
+- `GOOGLE_SITE_VERIFICATION`
+- `BING_SITE_VERIFICATION`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx opennextjs-cloudflare build
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The owner deploys from a machine with Cloudflare credentials. After a local OpenNext build:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx wrangler versions upload
+npx wrangler deploy
+```
+
+Do not submit test inquiries to the live site.

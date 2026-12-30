@@ -8,9 +8,10 @@ const TRUSTED = ["Rotomaker", "The OH!", "Vasundhara Jewellers", "Ugadi Ventures
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full bg-black">
+    <section id="home" className="relative w-full bg-[#001957]">
       <ScrollExpand
-        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80"
+        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400&q=70"
+        alt="Earth from space, used as a decorative hero image"
         title={<>THE CRAFT<br className="md:hidden" /> LANCE</>}
         scrollHint="SCROLL TO EXPLORE"
         useWindowScroll

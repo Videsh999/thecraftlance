@@ -14,10 +14,15 @@ export default function Preloader({ onComplete }) {
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] bg-black flex flex-col justify-center items-center p-6 select-none"
+          className="fixed inset-0 z-[99999] bg-[#001957] flex flex-col justify-center items-center p-6 select-none"
         >
           <div className="w-full max-w-6xl px-6 flex flex-col items-center">
-            {/* Glowing Wavy StrokeText wordmark */}
+            <img
+              src="/brand/logo-symbol-white.svg"
+              alt=""
+              aria-hidden="true"
+              className="mb-8 h-12 w-auto md:h-16"
+            />
             <div className="w-full">
               <StrokeText
                 text="THE CRAFT LANCE"
@@ -34,7 +39,6 @@ export default function Preloader({ onComplete }) {
                 fontWeight={900}
                 letterSpacing={-1.5}
                 onAnimationComplete={() => {
-                  // After text is fully drawn and filled, trigger page slide out
                   setTimeout(() => {
                     setDone(true);
                     setTimeout(() => onComplete?.(), 1000);

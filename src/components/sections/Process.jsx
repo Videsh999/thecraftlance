@@ -114,18 +114,18 @@ export default function Process() {
     <section
       ref={containerRef}
       id="process"
-      className="relative z-10 bg-black pt-32 pb-64 md:pt-44 md:pb-96 px-6 md:px-14 overflow-hidden text-white"
+      className="relative z-10 bg-white pt-32 pb-64 md:pt-44 md:pb-96 px-6 md:px-14 overflow-hidden text-[#001957]"
     >
       <div className="max-w-7xl mx-auto relative">
         {/* Section Header */}
         <div className="mb-28 text-center max-w-4xl mx-auto">
-          <span className="text-[10px] text-orange-500 font-semibold tracking-[0.35em] uppercase mb-4 block">
+          <span className="text-[10px] text-[#003DDA] font-semibold tracking-[0.35em] uppercase mb-4 block">
             How We Work
           </span>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight text-white mb-6">
+          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium leading-tight text-[#001957] mb-6">
             Our Process Is the Most Convenient for Our Partners!
           </h2>
-          <p className="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#47556E] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             We streamline UI/UX design and web development with a structured, hassle-free approach. From research to launch, we ensure a smooth journey and high-quality digital products for our clients.
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function Process() {
               ref={pathRef}
               d="M 200,180 C 0,180 1000,460 800,460 C 600,460 0,740 200,740 C 400,740 1000,1020 800,1020 C 600,1020 0,1300 200,1300 C 400,1300 1000,1580 800,1580 C 600,1580 0,1860 200,1860"
               fill="none"
-              stroke="rgba(255,255,255,0.12)"
+              stroke="rgba(0,61,218,0.22)"
               strokeWidth="2"
               strokeDasharray="8 8"
             />
@@ -150,7 +150,7 @@ export default function Process() {
             <g ref={cursorRef}>
               <path
                 d="M -6,-10 L 14,0 L -6,10 L -2,0 Z"
-                fill="#84cc16"
+                fill="#003DDA"
                 stroke="#ffffff"
                 strokeWidth="1.5"
               />
@@ -171,16 +171,16 @@ export default function Process() {
               >
                 <div className="w-full md:w-[48%] flex gap-6 md:gap-8 items-start relative">
                   {/* Step Large Background Number */}
-                  <span className="step-number font-display text-6xl sm:text-7xl md:text-9xl font-bold text-zinc-900 leading-none select-none transition-colors duration-500">
+                  <span className="step-number font-display text-6xl sm:text-7xl md:text-9xl font-bold text-[#D5E0F5] leading-none select-none transition-colors duration-500">
                     {step.num}
                   </span>
 
                   {/* Step Details */}
                   <div className="flex-1 relative">
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4 tracking-tight">
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#001957] mb-3 md:mb-4 tracking-tight">
                       {step.title}
                     </h3>
-                    <p className="text-zinc-400 text-xs sm:text-sm md:text-base leading-relaxed max-w-md">
+                    <p className="text-[#47556E] text-xs sm:text-sm md:text-base leading-relaxed max-w-md">
                       {step.desc}
                     </p>
 
@@ -192,7 +192,7 @@ export default function Process() {
                           animate={{ opacity: 1, scale: 1, y: 0 }}
                           exit={{ opacity: 0, scale: 0.8, y: 15 }}
                           transition={{ duration: 0.4, ease: "easeOut" }}
-                          className="absolute top-full left-0 mt-4 md:mt-6 w-36 h-24 sm:w-48 sm:h-32 md:w-64 md:h-48 overflow-hidden rounded-xl md:rounded-2xl border border-white/20 shadow-[0_20px_50px_rgba(132,204,22,0.15)] z-20 pointer-events-none"
+                          className="absolute top-full left-0 mt-4 md:mt-6 w-36 h-24 sm:w-48 sm:h-32 md:w-64 md:h-48 overflow-hidden rounded-xl md:rounded-2xl border border-[#D5E0F5] shadow-[0_20px_50px_rgba(0,61,218,0.18)] z-20 pointer-events-none"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
@@ -200,6 +200,8 @@ export default function Process() {
                             alt={step.title}
                             className="w-full h-full object-cover"
                             draggable={false}
+                            loading="lazy"
+                            decoding="async"
                           />
                         </motion.div>
                       )}
