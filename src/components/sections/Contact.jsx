@@ -244,7 +244,7 @@ export default function Contact() {
               </div>
               <h3 className="text-2xl font-display font-medium text-white mb-3">Thank You!</h3>
               <p className="text-zinc-400 text-sm leading-relaxed mb-8">
-                Your message has been successfully sent. We will get back to you within 24 hours. A confirmation email has been sent to your inbox.
+                Your message has been successfully sent. We will get back to you within 24 hours. Your inquiry has been saved for our team.
               </p>
               <button
                 onClick={() => setShowModal(false)}

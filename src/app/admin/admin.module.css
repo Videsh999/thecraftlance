@@ -1,0 +1,21 @@
+.shell { min-height: 100vh; background: #101114; color: #f4f4f5; cursor: auto; padding: 48px 20px; }
+.container { max-width: 960px; margin: 0 auto; }
+.header, .cardHead { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid #34343b; }
+.eyebrow, .meta { color: #a1a1aa; font-size: 13px; }
+.eyebrow { letter-spacing: .08em; text-transform: uppercase; }
+.shell h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 700; letter-spacing: -.05em; margin-top: 8px; }
+.shell h2 { font-size: 26px; font-weight: 650; margin-bottom: 16px; }
+.shell h3 { font-size: 21px; font-weight: 650; }
+.login, .card { border: 1px solid #34343b; border-radius: 16px; background: #191a20; padding: 24px; }
+.login { max-width: 420px; display: grid; gap: 12px; }
+.login h2 { margin-bottom: 0; }
+.login p, .card p { color: #b9b9c3; }
+.shell input, .shell select { background: #111217; border: 1px solid #52525b; color: #fafafa; border-radius: 8px; padding: 10px 12px; }
+.shell button { background: #f4f4f5; color: #18181b; font-weight: 650; border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+.shell button:disabled { opacity: .6; cursor: wait; }
+.shell :focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; }
+.error { color: #fca5a5; margin-bottom: 16px; }
+.list { display: grid; gap: 14px; margin-bottom: 20px; }
+.meta { margin: 14px 0 8px; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }

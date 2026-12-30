@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   /* config options here */
   reactCompiler: true,
+  serverExternalPackages: ["@workermailer/smtp"],
   turbopack: {
     root: __dirname,
   },
