@@ -42,8 +42,7 @@ const ScrollExpand = ({
   const scrimRef = useRef(null);
   const hintRef = useRef(null);
 
-  const propsRef = useRef({});
-  propsRef.current = {
+  const propsRef = useRef({
     startWidth,
     startHeight,
     startRadius,
@@ -55,9 +54,35 @@ const ScrollExpand = ({
     overlayScrim,
     useWindowScroll,
     enabled
-  };
+  });
 
-  const coordsRef = useRef({ startX: 0, startY: 0, endX: 0, endY: 0, hasPlaceholder: false });
+  useEffect(() => {
+    propsRef.current = {
+      startWidth,
+      startHeight,
+      startRadius,
+      endRadius,
+      mediaZoom,
+      scrollDistance,
+      holdDistance,
+      smoothing,
+      overlayScrim,
+      useWindowScroll,
+      enabled
+    };
+  }, [
+    startWidth,
+    startHeight,
+    startRadius,
+    endRadius,
+    mediaZoom,
+    scrollDistance,
+    holdDistance,
+    smoothing,
+    overlayScrim,
+    useWindowScroll,
+    enabled
+  ]);
 
   const applyProgress = useCallback(p => {
     const frame = frameRef.current;
@@ -76,21 +101,12 @@ const ScrollExpand = ({
 
     media.style.transform = `scale(${c.mediaZoom + (1 - c.mediaZoom) * e})`;
 
-    if (scrimRef.current) scrimRef.current.style.opacity = `${c.overlayScrim * e}`;
+    if (scrimRef.current) scrimRef.current.style.opacity = `${0.28 + c.overlayScrim * e}`;
 
     if (titleRef.current) {
-      const coords = coordsRef.current;
-      if (coords.hasPlaceholder) {
-        const x = coords.startX + (coords.endX - coords.startX) * e;
-        const y = coords.startY + (coords.endY - coords.startY) * e;
-        const scale = 1.22 + (1.0 - 1.22) * e;
-        titleRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-        titleRef.current.style.opacity = '1';
-      } else {
-        const out = smoothstep(0.4, 0.88, p);
-        titleRef.current.style.opacity = `${1 - out}`;
-        titleRef.current.style.transform = `translate3d(0, ${-28 * out}px, 0) scale(${1 + 0.06 * out})`;
-      }
+      const fade = smoothstep(0.38, 0.56, p);
+      titleRef.current.style.opacity = `${1 - fade}`;
+      titleRef.current.style.transform = 'translate3d(-50%, -50%, 0)';
     }
 
     if (hintRef.current) {
@@ -100,9 +116,9 @@ const ScrollExpand = ({
     }
 
     if (overlayRef.current) {
-      const inn = smoothstep(0.68, 1, p);
+      const inn = smoothstep(0.58, 0.82, p);
       overlayRef.current.style.opacity = `${inn}`;
-      overlayRef.current.style.transform = `translate3d(0, ${18 * (1 - inn)}px, 0)`;
+      overlayRef.current.style.transform = `translate3d(0, ${16 * (1 - inn)}px, 0)`;
       overlayRef.current.style.pointerEvents = inn > 0.5 ? "auto" : "none";
     }
   }, []);
@@ -130,41 +146,6 @@ const ScrollExpand = ({
 
       const w = root.clientWidth || window.innerWidth;
       stage.style.setProperty('--se-title-size', `${clamp(w * 0.075, 20, 84)}px`);
-
-      const titleEl = titleRef.current;
-      if (titleEl) {
-        // Temporarily remove transform to measure true unscaled dimensions
-        const oldTransform = titleEl.style.transform;
-        titleEl.style.transform = 'none';
-
-        const titleRect = titleEl.getBoundingClientRect();
-        const titleW = titleRect.width;
-        const titleH = titleRect.height;
-        
-        // At e=0, the text is scaled by 1.22. To perfectly center it visually,
-        // we must offset the top-left coordinate to account for the scaled dimensions.
-        const scaleAtZero = 1.22;
-        const startX = (w / 2) - ((titleW * scaleAtZero) / 2);
-        const startY = (stageH / 2) - ((titleH * scaleAtZero) / 2);
-
-        const placeholder = root.querySelector('.h1-placeholder');
-        if (placeholder) {
-          const pRect = placeholder.getBoundingClientRect();
-          const stageRect = stage.getBoundingClientRect();
-          coordsRef.current = {
-            startX,
-            startY,
-            endX: pRect.left - stageRect.left,
-            endY: pRect.top - stageRect.top,
-            hasPlaceholder: true
-          };
-        } else {
-          coordsRef.current.hasPlaceholder = false;
-        }
-        
-        // Restore transform
-        titleEl.style.transform = oldTransform;
-      }
     };
 
     const readProgress = () => {

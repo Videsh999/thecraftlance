@@ -29,14 +29,17 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: #f6f8fc;
+  overflow-x: clip;
+  scroll-padding-top: 5.75rem;
 }
 
 body {
   background: #f6f8fc;
   color: #001957;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   cursor: none;
+  max-width: 100%;
 }
 
 @media (max-width: 768px), (hover: none), (pointer: coarse) {

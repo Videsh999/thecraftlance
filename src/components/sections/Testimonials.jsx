@@ -52,24 +52,9 @@ function FadeUp({ children, delay = 0, className = "" }) {
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="bg-[#EDF2FF] py-32 md:py-44 px-6 border-t border-[#D5E0F5] overflow-hidden">
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-scroll-marquee {
-          display: flex;
-          width: max-content;
-          animation: marquee 40s linear infinite;
-        }
-        .animate-scroll-marquee:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
-
+    <section id="testimonials" className="bg-[#EDF2FF] pt-28 md:pt-36 pb-24 md:pb-32 px-6 border-t border-[#D5E0F5] overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-16 px-4 md:px-0">
+        <div className="mb-12 md:mb-16">
           <FadeUp>
             <span className="text-[10px] text-[#003DDA] tracking-[0.35em] uppercase mb-4 block">
               What They Say
@@ -82,26 +67,15 @@ export default function Testimonials() {
           </FadeUp>
         </div>
 
-        {/* Infinite Scroll Wrapper */}
-        <div 
-          className="w-full overflow-hidden py-4 relative"
-          style={{
-            maskImage: "linear-gradient(to right, transparent, white 8%, white 92%, transparent)",
-            WebkitMaskImage: "linear-gradient(to right, transparent, white 8%, white 92%, transparent)"
-          }}
-        >
-          <div className="animate-scroll-marquee gap-6 flex">
-            {/* First Set of Cards */}
-            {TESTIMONIALS.map((t, i) => (
-              <div 
-                key={`orig-${i}`} 
-                className="w-[350px] md:w-[420px] shrink-0 bg-white border border-[#D5E0F5] rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#003DDA]/40"
-              >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {TESTIMONIALS.map((t, i) => (
+            <FadeUp key={t.author} delay={0.08 * i}>
+              <article className="h-full bg-white border border-[#D5E0F5] rounded-[28px] p-7 md:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="font-display text-5xl text-[#D5E0F5] leading-none mb-6 select-none">
+                  <div className="font-display text-5xl text-[#9DB6FF] leading-none mb-5 select-none">
                     &ldquo;
                   </div>
-                  <p className="text-[#47556E] text-sm md:text-base leading-relaxed mb-10">
+                  <p className="text-[#47556E] text-sm md:text-base leading-relaxed mb-8">
                     {t.quote}
                   </p>
                 </div>
@@ -116,36 +90,9 @@ export default function Testimonials() {
                     <div className="text-xs text-[#47556E] mt-0.5">{t.role}</div>
                   </div>
                 </div>
-              </div>
-            ))}
-            {/* Second Set of Cards (loop) */}
-            {TESTIMONIALS.map((t, i) => (
-              <div 
-                key={`dup-${i}`} 
-                className="w-[350px] md:w-[420px] shrink-0 bg-white border border-[#D5E0F5] rounded-[28px] p-8 flex flex-col justify-between transition-colors duration-300 hover:border-[#003DDA]/40"
-              >
-                <div>
-                  <div className="font-display text-5xl text-[#D5E0F5] leading-none mb-6 select-none">
-                    &ldquo;
-                  </div>
-                  <p className="text-[#47556E] text-sm md:text-base leading-relaxed mb-10">
-                    {t.quote}
-                  </p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-[#EDF2FF] border border-[#D5E0F5] flex items-center justify-center shrink-0">
-                    <span className="text-[10px] font-bold text-[#001957]">
-                      {t.initials}
-                    </span>
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-[#001957]">{t.author}</div>
-                    <div className="text-xs text-[#47556E] mt-0.5">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+              </article>
+            </FadeUp>
+          ))}
         </div>
       </div>
     </section>

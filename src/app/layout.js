@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import { SITE, SITE_URL } from "@/lib/site";
+import { readRuntimeVerification } from "@/lib/verification";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -16,10 +17,7 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const google = process.env.GOOGLE_SITE_VERIFICATION;
-const bing = process.env.BING_SITE_VERIFICATION;
-
-export const metadata = {
+const baseMetadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "The Craft Lance — Official Website | Digital Agency in Hyderabad",
@@ -50,20 +48,28 @@ export const metadata = {
     images: [SITE.ogDefault],
   },
   robots: { index: true, follow: true },
-  ...(google || bing
-    ? {
-        verification: {
-          ...(google ? { google } : {}),
-          ...(bing ? { other: { "msvalidate.01": bing } } : {}),
-        },
-      }
-    : {}),
 };
+
+export async function generateMetadata() {
+  const { google, bing } = await readRuntimeVerification();
+
+  return {
+    ...baseMetadata,
+    ...(google || bing
+      ? {
+          verification: {
+            ...(google ? { google } : {}),
+            ...(bing ? { other: { "msvalidate.01": bing } } : {}),
+          },
+        }
+      : {}),
+  };
+}
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${fraunces.variable}`}>
-      <body className="bg-[#F6F8FC] text-[#001957] overflow-x-hidden">{children}</body>
+      <body className="bg-[#F6F8FC] text-[#001957] overflow-x-clip">{children}</body>
     </html>
   );
 }

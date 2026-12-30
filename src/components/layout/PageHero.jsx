@@ -11,7 +11,7 @@ export default function PageHero({ eyebrow, title, summary, children }) {
         aria-hidden="true"
         className="pointer-events-none absolute -right-8 top-10 w-[300px] md:w-[460px] opacity-[0.10]"
       />
-      <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-16 pb-16 md:pb-20">
+      <div className="relative max-w-6xl mx-auto px-6 md:px-10 pt-10 pb-16 md:pb-20">
         {eyebrow ? (
           <p className="text-[10px] tracking-[0.35em] uppercase text-[#003DDA] font-semibold mb-4">
             {eyebrow}

@@ -198,11 +198,12 @@ export default function Process() {
                           <img
                             src={step.img}
                             alt={step.title}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover saturate-[0.7] hue-rotate-[12deg] brightness-[0.92]"
                             draggable={false}
                             loading="lazy"
                             decoding="async"
                           />
+                          <div className="absolute inset-0 bg-[#003DDA]/28 mix-blend-multiply pointer-events-none" />
                         </motion.div>
                       )}
                     </AnimatePresence>
